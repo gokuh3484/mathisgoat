@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Study Plan Generator</title>
+
+<style>
+/* -------------------------------------- */
+/*           ROOT COLORS                  */
+/* -------------------------------------- */
+:root {
+    --primary: #6a5cff;
+    --secondary: #ff4f9a;
+    --accent: #3be3ff;
+    --bg: #e9eaff;
+    --card: rgba(255, 255, 255, 0.4);
+    --text: #222;
+}
+
+/* DARK MODE VARIABLES */
+.dark-mode {
+    --primary: #7a6cff;
+    --secondary: #ff7acb;
+    --accent: #3bc9ff;
+    --bg: #0b0f1a;
+    --card: rgba(25, 25, 40, 0.55);
+    --text: #eee;
+}
+
+/* -------------------------------------- */
+/*                BODY                    */
+/* -------------------------------------- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--text);
+    transition: 0.4s ease-in-out;
+}
+
+/* -------------------------------------- */
+/*               NAVBAR                   */
+/* -------------------------------------- */
+nav {
+    backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.15);
+    padding: 12px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    box-shadow: 0 4px 20px #0003;
+}
+
+/* Navbar Links */
+nav ul {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+nav ul li a {
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+nav ul li a:hover {
+    background: rgba(255,255,255,0.35);
+    box-shadow: 0 4px 15px #0005;
+}
+
+/* Small Circular Toggle Button */
+.toggle-btn {
+    position: absolute;
+    right: 20px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.30);
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: 0.25s;
+}
+.toggle-btn:hover {
+    background: rgba(255,255,255,0.5);
+    transform: scale(1.1);
+}
+
+/* -------------------------------------- */
+/*               HEADER                   */
+/* -------------------------------------- */
+header {
+    text-align: center;
+    padding: 45px 25px;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 4px 12px #0005;
+}
+
+/* -------------------------------------- */
+/*             MAIN CONTAINER             */
+/* -------------------------------------- */
+.container {
+    width: 92%;
+    max-width: 750px;
+    margin: 20px auto 60px;
+    background: var(--card);
+    backdrop-filter: blur(15px);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px #0004;
+    animation: fadeIn 0.7s ease;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Labels */
+label {
+    margin-top: 12px;
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Dropdowns */
+select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 6px;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.55);
+    transition: 0.3s;
+}
+select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    outline: none;
+}
+
+/* -------------------------------------- */
+/*             GENERATE BUTTON            */
+/* -------------------------------------- */
+button.generate {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.25rem;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 5px 18px #0004;
+    transition: 0.3s;
+}
+button.generate:hover {
+    transform: scale(1.04);
+    box-shadow: 0 7px 22px #0006;
+}
+button.generate:active {
+    transform: scale(0.97);
+}
+
+/* Output Box */
+.plan-box {
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.30);
+    box-shadow: inset 0 0 22px #0002;
+    backdrop-filter: blur(10px);
+    display: none;
+    animation: pop 0.35s ease-out;
+}
+
+@keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.plan-item {
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 12px;
+    background: rgba(255,255,255,0.55);
+    border-left: 6px solid var(--accent);
+    box-shadow: 0 4px 15px #0003;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    font-weight: 600;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <ul>
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="notes-tips.html">📝 Notes & Tips</a></li>
+        <li><a href="profile.html">📊 Profile</a></li>
+        <li><a href="about.html">ℹ️ Know More About Us</a></li>
+    </ul>
+
+    <button class="toggle-btn" onclick="toggleMode()">🌙</button>
+</nav>
+
+<header>Study Plan Generator</header>
+
+<div class="container">
+
+    <label>Select Class:</label>
+    <select id="classSelect">
+        <option value="6">Class 6</option>
+        <option value="7">Class 7</option>
+        <option value="8">Class 8</option>
+        <option value="9">Class 9</option>
+        <option value="10">Class 10</option>
+    </select>
+
+    <label>Hours Per Day:</label>
+    <select id="hoursPerDay">
+        <option value="1">1 Hour</option>
+        <option value="2">2 Hours</option>
+        <option value="3">3 Hours</option>
+        <option value="4">4 Hours</option>
+    </select>
+
+    <label>Days Per Week:</label>
+    <select id="daysPerWeek">
+        <option value="3">3 Days</option>
+        <option value="4">4 Days</option>
+        <option value="5">5 Days</option>
+        <option value="6">6 Days</option>
+        <option value="7">7 Days</option>
+    </select>
+
+    <button class="generate" onclick="generatePlan()">Generate Study Plan</button>
+
+    <div id="output" class="plan-box"></div>
+
+</div>
+
+<footer>🚀 © 2025 Made By - Mehul Kumar Ansh</footer>
+
+<!-- -------------------------------------- -->
+<!--                JAVASCRIPT              -->
+<!-- -------------------------------------- -->
+<script>
+/* DATA */
+const topics = {
+    6: ["Knowing Our Numbers", "Whole Numbers", "Playing with Numbers",
+        "Basic Geometrical Ideas", "Understanding Elementary Shapes",
+        "Integers", "Fractions", "Decimals", "Data Handling",
+        "Mensuration", "Algebra", "Ratio & Proportion", "Geometry"],
+
+    7: ["Integers", "Fractions & Decimals", "Data Handling", "Simple Equations",
+        "Lines & Angles", "The Triangle", "Congruence", "Comparing Quantities",
+        "Rational Numbers", "Perimeter & Area", "Algebraic Expressions"],
+
+    8: ["Rational Numbers", "Linear Equations", "Understanding Quadrilaterals",
+        "Practical Geometry", "Data Handling", "Squares & Square Roots",
+        "Cubes & Cube Roots", "Mensuration", "Algebra", "Factorisation"],
+
+    9: ["Number Systems", "Polynomials", "Coordinate Geometry",
+        "Linear Equations", "Triangles", "Quadrilaterals",
+        "Circles", "Statistics", "Probability", "Geometry"],
+
+    10: ["Real Numbers", "Polynomials", "Linear Equations in Two Variables",
+         "Quadratic Equations", "Arithmetic Progressions", "Triangles",
+         "Coordinate Geometry", "Trigonometry", "Circles",
+         "Statistics", "Probability"]
+};
+
+const daysOfWeek = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+
+/* GENERATE PLAN + ANIMATION */
+function generatePlan() {
+
+    const output = document.getElementById("output");
+    output.style.display = "block";
+    output.style.animation = "pop 0.35s ease-out";
+
+    const cls = document.getElementById("classSelect").value;
+    const hrs = parseInt(document.getElementById("hoursPerDay").value);
+    const days = parseInt(document.getElementById("daysPerWeek").value);
+
+    const startHour = 5;
+    const startPeriod = "PM";
+
+    const list = topics[cls];
+    let html = `<h2 style='text-align:center;'>Your Weekly Study Plan</h2>`;
+    let topicIndex = 0;
+
+    for (let d = 0; d < days; d++) {
+        html += `<h3>${daysOfWeek[d]}</h3>`;
+
+        let currentHour = startHour;
+
+        for (let h = 0; h < hrs; h++) {
+            if (topicIndex >= list.length) break;
+
+            let startLabel = formatTime(currentHour, startPeriod);
+            currentHour++;
+            let endLabel = formatTime(currentHour, startPeriod);
+
+            html += `
+                <div class="plan-item">
+                    <b>${startLabel} – ${endLabel}</b><br>
+                    Topic: ${list[topicIndex]}
+                </div>`;
+            
+            topicIndex++;
+        }
+    }
+
+    output.innerHTML = html;
+}
+
+/* TIME FORMAT */
+function formatTime(hour, period) {
+    let hr = hour;
+    if (hr > 12) hr -= 12;
+    return hr + " " + period;
+}
+
+/* DARK MODE */
+function toggleMode() {
+    document.body.classList.toggle("dark-mode");
+}
+</script>
+
+</body>
+</html>

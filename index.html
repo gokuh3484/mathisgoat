@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Mastery - NCERT Games for Classes 6-10</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: #667eea; }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .user-info i { font-size: 24px; }
+        main {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .hero {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+        }
+        .card h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        .card i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: #764ba2;
+        }
+        .study-plan-preview {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+        footer {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    font-weight: 600;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h2><i class="fas fa-calculator"></i> Math Mastery</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="math-ai.html">AI Tutor</a></li>
+                <li><a href="playground.html">Playground</a></li>
+                <li><a href="updatelog.html">Update Log</a></li>
+                <li><a href="profile.html">Profile</a></li> 
+                 <li><a href="privacy.html">Terms And Policy</a></li> 
+                  <li><a href="about.html">About Us</a></li>
+                <li><a href="creator.html">Creator</a></li>
+            </ul>
+        </nav>
+        <div class="user-info">
+            <i class="fas fa-user-circle" onclick="showDashboard()"></i>
+            <span id="user-level">Level: <span id="level">1</span> | XP: <span id="xp">0</span></span>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Welcome to Math Mastery</h1>
+            <p>Master NCERT Maths with fun games, XP levels, and personalized study plans for classes 6-10!</p>
+        </section>
+
+        <section id="classes" class="grid">
+            <div class="card" onclick="window.location.href='class6.html'">
+                <i class="fas fa-dice-one"></i>
+                <h3>Class 6</h3>
+                <p>Explore whole numbers, fractions, and geometry with 5+ interactive games.</p>
+            </div>
+            <div class="card" onclick="window.location.href='class7.html'">
+                <i class="fas fa-dice-two"></i>
+                <h3>Class 7</h3>
+                <p>Dive into integers, equations, and rational numbers.</p>
+            </div>
+            <div class="card" onclick="window.location.href='class8.html'">
+                <i class="fas fa-dice-three"></i>
+                <h3>Class 8</h3>
+                <p>Master squares, quadrilaterals, and data handling.</p>
+            </div>
+            <div class="card" onclick="window.location.href='class9.html'">
+                <i class="fas fa-dice-four"></i>
+                <h3>Class 9</h3>
+                <p>Tackle polynomials, coordinates, and statistics.</p>
+            </div>
+            <div class="card" onclick="window.location.href='class10.html'">
+                <i class="fas fa-dice-five"></i>
+                <h3>Class 10</h3>
+                <p>Conquer quadratics, trigonometry, and probability.</p>
+            </div>
+        </section>
+
+        <section class="study-plan-preview">
+            <h3>Your Study Plan Preview</h3>
+            <p id="plan-text">Set your hours/day and days/week in the Study Plan page to get personalized recommendations based on your scores!</p>
+            <button onclick="window.location.href='study-plan.html'">Create Plan</button>
+        </section>
+    </main>
+
+    <script>
+        let xp = parseInt(localStorage.getItem('xp')) || 0;
+        let level = Math.floor(xp / 100) + 1;
+
+        document.getElementById('xp').innerText = xp;
+        document.getElementById('level').innerText = level;
+
+        function showDashboard() {
+            alert(`Dashboard: Level ${level}, XP ${xp}. View full progress in your profile!`);
+        }
+
+        if (!localStorage.getItem('username')) {
+            const username = prompt('Enter your name to start:');
+            if (username) localStorage.setItem('username', username);
+        }
+    </script>
+    <script src="script.js"></script>
+    <footer>🚀 © 2025 Made By - Mehul Kumar Ansh | Credits to Abhinav</footer>
+</body>
+</html>

@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profile - Math Mastery</title>
+  <style>
+    /* --- PRESERVED / MERGED STYLES FROM ORIGINAL --- */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root{
+      --primary:#9381ff; --primary-dark:#7c6fe6; --secondary:#ffeedd; --secondary-dark:#ffd8be;
+      --tertiary:#b8b8ff; --success:#10b981; --danger:#ef4444; --warning:#f59e0b;
+      --bg:#ffffff; --surface:#f8f7ff; --text:#1a1a2e; --text-light:#555555; --border:#e0d7ff;
+      --shadow:0 10px 30px rgba(147,129,255,0.15); --transition:all 0.3s cubic-bezier(0.23,1,0.320,1);
+      --dark-bg:#0f0f1e; --dark-surface:#1a1a2e; --dark-text:#f0f0f0; --dark-border:#2a2a3e;
+    }
+    body{
+      font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+      background:var(--bg); color:var(--text); line-height:1.6;
+      -webit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    body.dark-mode { background:var(--dark-bg); color:var(--dark-text); }
+
+    /* Navbar */
+    .navbar{ background:var(--bg); box-shadow:0 2px 10px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100; }
+    body.dark-mode .navbar{ background:var(--dark-surface); box-shadow:0 2px 10px rgba(0,0,0,0.3); }
+    .navbar-container{ max-width:1200px; margin:0 auto; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; }
+    .navbar-links{ display:flex; gap:1rem; align-items:center; }
+    .navbar-links a{ color:var(--text); text-decoration:none; font-weight:500; transition:var(--transition); }
+    body.dark-mode .navbar-links a{ color:var(--dark-text); }
+    .navbar-links a:hover{ color:var(--primary); }
+
+    .logo{ font-size:28px; font-weight:800; background:linear-gradient(135deg,#9381ff,#ffd8be); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; letter-spacing:-0.5px; font-style:italic; }
+    .logo a{ color:inherit; text-decoration:none; }
+
+    /* Layout */
+    .container{ max-width:1200px; margin:2rem auto; padding:1rem; }
+    .card{ background:var(--bg); border-radius:12px; padding:2rem; margin-bottom:2rem; box-shadow:0 4px 15px rgba(0,0,0,0.05); border:1px solid var(--border); }
+    body.dark-mode .card{ background:var(--dark-surface); border-color:var(--dark-border); box-shadow:0 4px 15px rgba(0,0,0,0.3); }
+    .card h2{ font-size:1.5rem; margin-bottom:1.5rem; color:var(--text); display:flex; align-items:center; gap:0.75rem; }
+    body.dark-mode .card h2{ color:var(--dark-text); }
+
+    /* profile header */
+    .profile-header{ background:linear-gradient(135deg,#9381ff 0%, #ffd8be 100%); color:white; padding:3rem 2rem; border-radius:16px; margin-bottom:2rem; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+    body.dark-mode .profile-header{ background:linear-gradient(135deg,#7c6fe6 0%, #cc9977 100%); }
+    .profile-header::before{ content:''; position:absolute; top:-50%; right:-20%; width:400px; height:400px; background:rgba(255,255,255,0.1); border-radius:50%; }
+
+    .profile-header-content{ display:flex; align-items:center; gap:2rem; position:relative; z-index:1; }
+    .avatar-upload-wrapper{ position:relative; }
+    .avatar{ width:150px; height:150px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:4rem; cursor:pointer; transition:var(--transition); border:4px solid white; background:rgba(255,255,255,0.2); position:relative; }
+    .avatar:hover{ transform:scale(1.05); box-shadow:0 10px 20px rgba(0,0,0,0.2); }
+    .avatar-change-badge{ position:absolute; bottom:0; right:0; background:white; color:var(--primary); width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.2rem; cursor:pointer; transition:var(--transition); }
+    .avatar-change-badge:hover{ transform:scale(1.05); }
+
+    .profile-info h1{ font-size:2.5rem; margin-bottom:0.5rem; }
+    .profile-email{ font-size:1.1rem; opacity:0.9; margin-bottom:1rem; }
+    .profile-stats{ display:flex; gap:3rem; margin-top:1.5rem; flex-wrap:wrap; }
+    .stat-item h3{ font-size:2rem; margin-bottom:0.25rem; }
+    .stat-label{ font-size:0.9rem; opacity:0.8; }
+
+    /* tabs */
+    .tabs{ display:flex; gap:1rem; margin-bottom:1.5rem; border-bottom:2px solid var(--border); flex-wrap:wrap; }
+    body.dark-mode .tabs{ border-bottom-color:var(--dark-border); }
+    .tab-button{ padding:1rem 1.5rem; background:none; border:none; font-size:1rem; font-weight:600; color:var(--text-light); cursor:pointer; border-bottom:3px solid transparent; transition:var(--transition); margin-bottom:-2px; }
+    body.dark-mode .tab-button{ color:#888; }
+    .tab-button.active{ color:var(--primary); border-bottom-color:var(--primary); }
+    .tab-button:hover{ color:var(--primary); }
+
+    .tab-content{ display:none; animation:fadeIn 0.3s ease-in; }
+    .tab-content.active{ display:block; }
+    @keyframes fadeIn{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+    /* scoring */
+    .scoring-panel{ background:linear-gradient(135deg, rgba(147,129,255,0.1), rgba(255,216,190,0.1)); border:2px solid var(--primary); border-radius:12px; padding:1.5rem; margin-bottom:2rem; }
+    body.dark-mode .scoring-panel{ background:linear-gradient(135deg, rgba(147,129,255,0.15), rgba(255,216,190,0.05)); }
+    .scoring-header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; }
+    .scoring-header h3{ font-size:1.3rem; color:var(--primary); margin:0; }
+    .score-value{ font-size:2rem; font-weight:800; color:var(--primary); }
+
+    .score-breakdown{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem; margin-bottom:1.5rem; }
+    .score-item{ background:var(--bg); padding:1rem; border-radius:8px; text-align:center; border:1px solid var(--border); }
+    body.dark-mode .score-item{ background:var(--dark-bg); border-color:var(--dark-border); }
+    .score-item-label{ font-size:0.85rem; color:var(--text-light); margin-bottom:0.5rem; }
+    body.dark-mode .score-item-label{ color:#999; }
+    .score-item-value{ font-size:1.5rem; font-weight:700; color:var(--primary); }
+
+    .score-progress{ width:100%; height:8px; background:var(--border); border-radius:4px; overflow:hidden; margin-top:1rem; }
+    body.dark-mode .score-progress{ background:var(--dark-border); }
+    .score-progress-fill{ height:100%; background:linear-gradient(90deg,var(--primary),var(--secondary-dark)); width:0%; transition:width 0.5s ease; }
+
+    .leaderboard-item{ display:flex; justify-content:space-between; align-items:center; padding:0.75rem 0; border-bottom:1px solid var(--border); }
+    body.dark-mode .leaderboard-item{ border-bottom-color:var(--dark-border); }
+    .leaderboard-rank{ font-weight:700; color:var(--primary); font-size:1.2rem; min-width:30px; }
+    .leaderboard-name{ flex:1; margin-left:1rem; }
+    .leaderboard-score{ font-weight:700; color:var(--primary); }
+
+    /* forms */
+    .form-group{ margin-bottom:1.5rem; }
+    .form-group label{ display:block; margin-bottom:0.5rem; font-weight:600; color:var(--text); }
+    body.dark-mode .form-group label{ color:var(--dark-text); }
+    .form-group input, .form-group textarea, .form-group select{ width:100%; padding:0.75rem 1rem; border:2px solid var(--border); border-radius:8px; font-size:1rem; font-family:inherit; transition:var(--transition); background:var(--bg); color:var(--text); }
+    body.dark-mode .form-group input, body.dark-mode .form-group textarea, body.dark-mode .form-group select{ background:var(--dark-bg); border-color:var(--dark-border); color:var(--dark-text); }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus{ outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(147,129,255,0.1); }
+    .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+
+    /* goals */
+    .goals-container{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; margin-bottom:2rem; }
+    .goal-card{ background:var(--surface); border:2px solid var(--border); border-radius:12px; padding:1.5rem; cursor:pointer; transition:var(--transition); position:relative; }
+    .goal-card:hover{ border-color:var(--primary); box-shadow:0 4px 12px rgba(147,129,255,0.15); transform:translateY(-4px); }
+    .goal-card.selected{ background:linear-gradient(135deg, rgba(147,129,255,0.1), rgba(255,216,190,0.1)); border-color:var(--primary); box-shadow:0 4px 12px rgba(147,129,255,0.2); }
+    .goal-card.selected::after{ content:'✓'; position:absolute; top:-12px; right:-12px; background:var(--success); color:white; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.2rem; }
+
+    .goal-icon{ font-size:2.5rem; margin-bottom:0.75rem; }
+    .goal-title{ font-weight:600; margin-bottom:0.5rem; color:var(--text); }
+    .goal-description{ font-size:0.9rem; color:var(--text-light); }
+    body.dark-mode .goal-title{ color:var(--dark-text); }
+    body.dark-mode .goal-description{ color:#999; }
+
+    /* avatars */
+    .avatar-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(100px,1fr)); gap:1.5rem; margin-top:2rem; }
+    .avatar-option{ width:100px; height:100px; border:3px solid var(--border); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:3rem; cursor:pointer; transition:var(--transition); background:var(--surface); }
+    .avatar-option:hover{ transform:scale(1.1); border-color:var(--primary); box-shadow:0 4px 12px rgba(134, 117, 231, 0.332); }
+    .avatar-option.selected{ background:linear-gradient(135deg, rgba(147,129,255,0.2), rgba(255,216,190,0.2)); border-color:var(--primary); box-shadow:0 4px 12px rgba(147,129,255,0.3); }
+    body.dark-mode .avatar-option{ background:var(--dark-bg); border-color:var(--dark-border); }
+
+    /* buttons/messages */
+    .btn{ padding:0.75rem 1.5rem; border:none; border-radius:8px; font-size:1rem; font-weight:600; cursor:pointer; transition:var(--transition); display:inline-block; }
+    .btn-primary{ background:linear-gradient(135deg,#9381ff,#ffd8be); color:white; }
+    .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 6px 20px rgba(147,129,255,0.3); }
+    .btn-secondary{ background:var(--border); color:var(--text); }
+    body.dark-mode .btn-secondary{ background:var(--dark-border); color:var(--dark-text); }
+    .btn-danger{ background:var(--danger); color:white; }
+    .button-group{ display:flex; gap:1rem; margin-top:2rem; flex-wrap:wrap; }
+
+    .success-message{ background:rgba(16,185,129,0.1); border:2px solid var(--success); color:#065f46; padding:1rem 1.5rem; border-radius:8px; margin-bottom:1.5rem; display:none; }
+    .success-message.show{ display:block; animation:slideIn 0.3s ease-in; }
+    .error-message{ background:rgba(239,68,68,0.1); border:2px solid var(--danger); color:#7f1d1d; padding:1rem 1.5rem; border-radius:8px; margin-bottom:1.5rem; display:none; }
+    .error-message.show{ display:block; animation:slideIn 0.3s ease-in; }
+    @keyframes slideIn{ from{opacity:0; transform:translateY(-10px);} to{opacity:1; transform:translateY(0);} }
+
+    /* theme toggle */
+    .theme-toggle{ position:fixed; bottom:2rem; right:2rem; background:var(--primary); color:white; width:50px; height:50px; border-radius:50%; border:none; cursor:pointer; font-size:1.5rem; transition:var(--transition); box-shadow:0 4px 12px rgba(147,129,255,0.3); z-index:50; }
+    .theme-toggle:hover{ transform:scale(1.1); box-shadow:0 6px 20px rgba(147,129,255,0.4); }
+
+    /* small */
+    @media(max-width:768px){
+      .profile-header-content{ flex-direction:column; text-align:center; }
+      .profile-info h1{ font-size:1.75rem; }
+      .profile-stats{ flex-direction:column; gap:1rem; justify-content:center; }
+      .form-row{ grid-template-columns:1fr; }
+      .tabs{ gap:0; overflow-x:auto; }
+      .tab-button{ padding:0.75rem 1rem; font-size:0.9rem; white-space:nowrap; }
+      .goals-container{ grid-template-columns:1fr; }
+      .avatar{ width:100px; height:100px; font-size:3rem; }
+      .container{ padding:1rem; }
+      .card{ padding:1.5rem; }
+      .score-breakdown{ grid-template-columns:1fr; }
+    }
+
+    /* login/register styles overlay */
+    .auth-screen{ display:none; min-height:70vh; align-items:center; justify-content:center; padding:2rem; }
+    .auth-screen.active{ display:flex; }
+    .auth-card{ width:100%; max-width:420px; padding:2rem; border-radius:12px; background:var(--bg); border:1px solid var(--border); box-shadow:0 8px 40px rgba(0,0,0,0.06); }
+    body.dark-mode .auth-card{ background:var(--dark-surface); border-color:var(--dark-border); box-shadow:0 8px 40px rgba(0,0,0,0.4); }
+    .auth-actions{ display:flex; gap:0.5rem; margin-top:1rem; justify-content:space-between; align-items:center; }
+    .link-btn{ background:none; border:none; color:var(--primary); font-weight:700; cursor:pointer; padding:0; }
+
+  
+
+.theme-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border);
+  padding: 12px 14px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  cursor: pointer;
+  z-index: 5000;
+  transition: all 0.25s ease;
+}
+.theme-toggle:hover { transform: scale(1.1); }
+
+</style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <h1 class="logo"><a href="index.html" id="goHome">Math Mastery</a></h1>
+      <div class="navbar-links" id="navLinks">
+        <a href="privacy.html">Terms & Services</a>
+        <a href="updatelog.html">Update Log</a>
+<button id="adminToggleNav" class="icon-btn"></button>
+        <a href="index.html" id="navHome">🤖 Home Page</a>
+        <a href="#" id="navProfile" style="display:none"></a>
+        <button id="navLoginBtn" class="btn btn-primary" style="display:inline-block">Log in</button>
+        <button id="navLogoutBtn" class="btn btn-secondary" style="display:none">Log out</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="appContainer">
+
+    <!-- AUTH SCREENS -->
+    <section id="authScreens">
+      <div id="loginScreen" class="auth-screen active">
+        <div class="auth-card">
+          <h2>Sign in to Math Mastery</h2>
+          <div id="authError" class="error-message" style="display:none"></div>
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="password" />
+          </div>
+          <div class="auth-actions">
+            <button class="btn btn-primary" id="loginBtn">Sign in</button>
+            <button class="link-btn" id="showRegister">Create account</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="registerScreen" class="auth-screen">
+        <div class="auth-card">
+          <h2>Create Math Mastery account</h2>
+          <div id="registerError" class="error-message" style="display:none"></div>
+          <div class="form-group">
+            <label for="registerName">Full name</label>
+            <input id="registerName" type="text" placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="registerEmail">Email</label>
+            <input id="registerEmail" type="email" placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input id="registerPassword" type="password" placeholder="password (min 6 chars)" />
+          </div>
+          <div class="auth-actions">
+            <button class="btn btn-primary" id="registerBtn">Sign up</button>
+            <button class="link-btn" id="showLogin">Back to sign in</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN PROFILE APP (hidden until signed in) -->
+    <section id="profileApp" style="display:none">
+      <div id="successMessage" class="success-message"></div>
+      <div id="errorMessage" class="error-message"></div>
+
+      <!-- Profile Header -->
+      <div class="profile-header">
+        <div class="profile-header-content">
+          <div class="avatar-upload-wrapper">
+            <div id="profileAvatar" class="avatar">🧑‍🎓</div>
+            <div class="avatar-change-badge" onclick="scrollToAvatarSection()">✏️</div>
+          </div>
+
+          <div class="profile-info">
+            <h1 id="profileName">Math Learner</h1>
+            <div class="profile-email" id="profileEmail" style="display:block; color:rgba(255,255,255,0.9)"></div>
+            <div class="profile-stats">
+              <div class="stat-item">
+                <h3 id="quizScore">0</h3>
+                <p class="stat-label">Quiz Score</p>
+              </div>
+              <div class="stat-item">
+                <h3 id="monumentsLearned">0</h3>
+                <p class="stat-label">Problems answered</p>
+              </div>
+              <div class="stat-item">
+                <h3 id="badges">0</h3>
+                <p class="stat-label">Badges Earned</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-button active" data-tab="scoring">📊 Scoring</button>
+        <button class="tab-button" data-tab="about">📝 About</button>
+        <button class="tab-button" data-tab="learning">🎯 Learning Goals</button>
+        <button class="tab-button" data-tab="avatar">🎨 Avatar</button>
+        <button class="tab-button" data-tab="achievements">🏆 Achievements</button>
+        <button class="tab-button" data-tab="settings">⚙️ Settings</button>
+        <!-- settings removed as requested -->
+      </div>
+
+      <!-- Tab Contents -->
+      <div id="scoring" class="tab-content active">
+        <div class="card">
+          <h2>📊 Your Scoring Dashboard</h2>
+          <div class="scoring-panel">
+            <div class="scoring-header">
+              <h3>🎯 Total Score</h3>
+              <div class="score-value" id="totalScoreDisplay">0</div>
+            </div>
+            <div class="score-breakdown" id="scoreBreakdown">
+              <div class="score-item">
+                <div class="score-item-label">Quiz Points</div>
+                <div class="score-item-value" id="quizPoints">0</div>
+              </div>
+              <div class="score-item">
+                <div class="score-item-label">Problem Bonus</div>
+                <div class="score-item-value" id="monumentBonus">0</div>
+              </div>
+              <div class="score-item">
+                <div class="score-item-label">Achievement Bonus</div>
+                <div class="score-item-value" id="achievementBonus">0</div>
+              </div>
+              <div class="score-item">
+                <div class="score-item-label">Streak Bonus</div>
+                <div class="score-item-value" id="streakBonus">0</div>
+              </div>
+            </div>
+            <div>
+              <label style="display:block; margin-bottom:0.5rem; font-weight:600;">Progress to Next Level</label>
+              <div class="score-progress">
+                <div class="score-progress-fill" id="progressFill" style="width:0%;"></div>
+              </div>
+              <p style="text-align:center; margin-top:0.5rem; font-size:0.9rem; color:var(--text-light);">
+                <span id="currentLevel">Level 1</span> - <span id="pointsToNext">0</span> points to next level
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🏅 Scoring Breakdown</h2>
+          <div style="color:var(--text-light); line-height:1.8;">
+            <p><strong>Quiz Correct Answer:</strong> +10 points per correct answer</p>
+            <p><strong>Achievement Unlock:</strong> +50 points per badge earned</p>
+            <p><strong>Perfect Quiz Score:</strong> +100 bonus points</p>
+            <p style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border);"><strong>Leaderboard Ranking:</strong> Your score determines your position on the global leaderboard</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🏆 Personal Leaderboard</h2>
+          <div class="leaderboard" id="leaderboard">
+            <div class="leaderboard-item">
+              <div class="leaderboard-rank">1</div>
+              <div class="leaderboard-name" id="personalRank">Your Position</div>
+              <div class="leaderboard-score" id="personalScore">0 pts</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>📈 Score History</h2>
+          <div style="color:var(--text-light);">
+            <p id="scoreHistory" style="line-height:2; white-space:pre-wrap;">No scores recorded yet. Start playing games to earn points!</p>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button class="btn btn-primary" id="demoAddScore">+ Add Test Score (Demo)</button>
+          <button class="btn btn-secondary" id="demoResetScores">↻ Reset Scores</button>
+        </div>
+      </div>
+
+      <div id="about" class="tab-content">
+        <div class="card">
+          <h2>👤 About You</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" placeholder="First name">
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" placeholder="Last name">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bio">About Me</label>
+            <textarea id="bio" placeholder="Tell us about your interests..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="age">Age</label>
+              <input type="number" id="age" placeholder="Your age" min="8" max="120">
+            </div>
+            <div class="form-group">
+              <label for="favoriteRegion">Favorite Region</label>
+              <select id="favoriteRegion">
+                <option value="">Select a region...</option>
+                <option value="north">North</option>
+                <option value="south">South</option>
+                <option value="east">East</option>
+                <option value="west">West</option>
+                <option value="northeast">Northeast</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="heritageInterest">Main Area of Interest</label>
+            <select id="heritageInterest">
+              <option value="">Select an area...</option>
+              <option value="decimals">Decimals</option>
+              <option value="fractions">Fractions</option>
+              <option value="trigonometry">Trigonometry</option>
+              <option value="statistics">Statistics</option>
+              <option value="polynomials">Polynomials</option>
+            </select>
+          </div>
+
+          <div class="button-group">
+            <button class="btn btn-primary" id="saveProfileBtn">💾 Save Profile</button>
+            <button class="btn btn-secondary" id="resetFormBtn">↻ Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="learning" class="tab-content">
+        <div class="card">
+          <h2>🎯 Learning Goals</h2>
+          <div class="goals-container" id="goalsContainer"></div>
+          <div class="button-group">
+            <button class="btn btn-primary" id="saveGoalsBtn">Save Goals</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="avatar" class="tab-content">
+        <div class="card">
+          <h2>🎨 Choose Your Avatar</h2>
+          <p style="color:var(--text-light); margin-bottom:2rem;">Select an avatar that represents you best</p>
+          <div class="avatar-grid" id="avatarGrid"></div>
+          <div class="button-group">
+            <button class="btn btn-primary" id="saveAvatarBtn">💾 Save Avatar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="achievements" class="tab-content">
+        <div class="card">
+          <h2>🏆 Your Achievements</h2>
+          <p style="color:var(--text-light); margin-bottom:2rem;">Click an achievement to claim it (demo behavior)</p>
+          <div class="goals-container" id="achievementsContainer"></div>
+        </div>
+
+        <div class="card">
+          <h2>🎖️ Badge Details</h2>
+          <div style="color:var(--text-light); line-height:1.8;">
+            <p><strong>🏛️ Math Beginner:</strong> Solve 5 different questions</p>
+            <p><strong>📚 Math Scholar:</strong> Complete all quiz questions</p>
+            <p><strong>🎭 Math Master:</strong> Explore all Math Quizzes And Games</p>
+            <p><strong>⭐ Math Legend:</strong> Achieve 100% quiz score In every quiz</p>
+            <p><strong>🔥 On Fire:</strong> Complete 7 consecutive days of learning</p>
+          </div>
+        </div>
+      </div>
+
+    
+      <div id="settings" class="tab-content">
+        <div class="card">
+          <h2>⚙️ Parent Settings (Protected)</h2>
+          <p style="color:var(--text-light);">This panel is protected by a parent password. Click "Open Settings" to unlock.</p>
+          <div class="button-group">
+            <button class="btn btn-primary" id="openParentSettingsBtn">Open Settings</button>
+          </div>
+        </div>
+      </div>
+</section>
+  </main>
+
+  <
+  <!-- Parent Settings Modal -->
+  <div id="parentSettingsModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center; z-index:2000;">
+    <div style="background:var(--bg); color:var(--text); padding:1.25rem; border-radius:12px; width:360px; max-width:94%; border:1px solid var(--border);">
+      <h3 id="parentModalTitle">Enter Parent Password</h3>
+      <input id="parentPassInput" type="password" placeholder="Parent password" style="width:100%; padding:10px; margin-top:10px; border-radius:8px; border:1px solid var(--border);">
+      <div style="display:flex; gap:8px; margin-top:10px;">
+        <button class="btn btn-primary" id="parentVerifyBtn">Verify</button>
+        <button class="btn btn-secondary" id="parentCancelBtn">Cancel</button>
+        <button class="btn" id="parentChangeBtn" style="background:var(--secondary);">Change Password</button>
+      </div>
+      <div id="parentChangeArea" style="display:none; margin-top:10px;">
+        <input id="parentOldInput" type="password" placeholder="Enter OLD password" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); margin-top:6px;">
+        <input id="parentNewInput" type="password" placeholder="Enter NEW password" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border); margin-top:8px;">
+        <button class="btn btn-primary" id="parentSaveNewBtn" style="margin-top:8px;">Save New Password</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parent Edit Panel -->
+  <div id="parentEditPanel" style="display:none; position:fixed; right:20px; bottom:90px; width:360px; max-width:94%; z-index:1900;">
+    <div class="card" id="parentEditCard" style="transition:all 0.35s ease;">
+      <h3>Parent Edit — Scores</h3>
+      <div class="form-group">
+        <label>Quiz Score</label>
+        <input id="parentEditQuiz" type="number" min="0" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border);">
+      </div>
+      <div class="form-group">
+        <label>Problems Solved</label>
+        <input id="parentEditProblems" type="number" min="0" style="width:100%; padding:8px; border-radius:6px; border:1px solid var(--border);">
+      </div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button class="btn btn-primary" id="parentCompleteBtn">Complete</button>
+        <button class="btn btn-secondary" id="parentLockBtn">Lock</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Firebase SDKs (modular v9+) -->
+  <script type="module">
+    // --- FIREBASE CONFIG (you provided this) ---
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAOqH4qyVz6kBBowfuGGc-dPr8KG0-G16k",
+      authDomain: "math-ai-c2285.firebaseapp.com",
+      projectId: "math-ai-c2285",
+      storageBucket: "math-ai-c2285.firebasestorage.app",
+      messagingSenderId: "301686241846",
+      appId: "1:301686241846:web:788b084b900211df5a3697",
+      measurementId: "G-MEPGRDSJQD"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // --- UI elements ---
+    const loginScreen = document.getElementById('loginScreen');
+    const registerScreen = document.getElementById('registerScreen');
+    const profileApp = document.getElementById('profileApp');
+    const authScreens = document.getElementById('authScreens');
+    const navLoginBtn = document.getElementById('navLoginBtn');
+    const navLogoutBtn = document.getElementById('navLogoutBtn');
+    const navProfile = document.getElementById('navProfile');
+    const navLinks = document.getElementById('navLinks');
+
+    // messages
+    function showMessage(message, type='success'){
+      const el = type === 'success' ? document.getElementById('successMessage') : document.getElementById('errorMessage');
+      el.textContent = message;
+      el.classList.add('show');
+      setTimeout(()=> el.classList.remove('show'), 3000);
+    }
+
+    function showAuthError(containerId, text){
+      const el = document.getElementById(containerId);
+      el.textContent = text;
+      el.style.display = 'block';
+      setTimeout(()=> el.style.display='none', 3500);
+    }
+
+    // --- App Data & Defaults ---
+    const avatarEmojis = ['🧑‍🎓','👨‍🏫','👩‍🏫','🧑‍💼','🧑‍🎨','🧑‍💻','🧑‍🔬','🏛️','📚','⭐','🎭','🔥'];
+    const learningGoals = [
+      { id:1, icon:'🏛️', title:'Just Start It', description:'Start Learning from Math mastery' },
+      { id:2, icon:'📚', title:'You Can Do Better', description:'Understand basic topics' },
+      { id:3, icon:'🎭', title:'Keep Going', description:'Complete at least 1 full class' },
+      { id:4, icon:'🎨', title:'Cooking in Math', description:'Complete 2 classes' },
+      { id:5, icon:'💃', title:'Math On top', description:'Complete 3 classes' },
+      { id:6, icon:'🍛', title:'Math Expert', description:'Complete all classes' },
+      { id:7, icon:'📖', title:'Math Master', description:'Complete all minigames' },
+      { id:8, icon:'🌟', title:'Full Scholar', description:'Complete everything in hard mode' },
+    ];
+
+    const achievementsList = [
+      { id:1, icon:'🏛️', title:'Math Beginner', description:'complete 5 quizzes' },
+      { id:2, icon:'📚', title:'Math Scholar', description:'Complete all quiz questions' },
+      { id:3, icon:'🎭', title:'Math Master', description:'Explore all Math Quizzes And Games' },
+      { id:4, icon:'⭐', title:'Math Legend', description:'Scored 100% on every quiz' },
+      { id:5, icon:'🔥', title:'On Fire', description:'Complete 7 consecutive days of learning' },
+      { id:6, icon:'🏆', title:'Math Champion', description:'Win Every quiz' }
+    ];
+
+    let currentUser = null;
+    let selectedAvatar = '🧑‍🎓';
+    let selectedGoals = [];
+    let scoringDataDefault = {
+      totalScore:0, quizPoints:0, monumentBonus:0, achievementBonus:0, streakBonus:0, currentLevel:1, scoreHistory:[]
+    };
+    let scoringData = JSON.parse(JSON.stringify(scoringDataDefault));
+    const LEVELS = [
+      { level:1, minScore:0, maxScore:100, title:'Math Explorer' },
+      { level:2, minScore:100, maxScore:300, title:'Math Scholar' },
+      { level:3, minScore:300, maxScore:600, title:'Math Master' },
+      { level:4, minScore:600, maxScore:1000, title:'Math Legend' },
+      { level:5, minScore:1000, maxScore:2000, title:'Math GOAT' }
+    ];
+
+    // --- Utilities for local profile storage keyed by Firebase uid ---
+    function profileKey(uid){ return `math_profile_${uid}`; }
+    function saveProfileToStorage(uid, profile){
+      localStorage.setItem(profileKey(uid), JSON.stringify(profile));
+    }
+    function loadProfileFromStorage(uid){
+      try { return JSON.parse(localStorage.getItem(profileKey(uid)) || '{}'); } catch(e){ return {}; }
+    }
+
+    // --- Rendering functions ---
+    function renderAvatars(){
+      const container = document.getElementById('avatarGrid');
+      container.innerHTML = avatarEmojis.map(emoji => {
+        const active = emoji === selectedAvatar ? 'selected' : '';
+        return `<div class="avatar-option ${active}" onclick="selectAvatar('${emoji}')">${emoji}</div>`;
+      }).join('');
+    }
+    function renderGoals(){
+      const container = document.getElementById('goalsContainer');
+      container.innerHTML = learningGoals.map(g=>{
+        const selected = selectedGoals.includes(g.id) ? 'selected' : '';
+        return `<div class="goal-card ${selected}" onclick="toggleGoal(${g.id})">
+          <div class="goal-icon">${g.icon}</div><div class="goal-title">${g.title}</div><div class="goal-description">${g.description}</div>
+        </div>`;
+      }).join('');
+    }
+    function renderAchievements(profile){
+      const container = document.getElementById('achievementsContainer');
+      const earned = profile.earnedBadges || [];
+      container.innerHTML = achievementsList.map(a=>{
+        const selected = earned.includes(a.id) ? 'selected' : '';
+        const opacity = earned.includes(a.id) ? '1' : '0.6';
+        return `<div class="goal-card ${selected}" style="cursor:pointer; opacity:${opacity}" onclick="toggleAchievement(${a.id})">
+          <div class="goal-icon">${a.icon}</div><div class="goal-title">${a.title}</div><div class="goal-description">${a.description}</div>
+        </div>`;
+      }).join('');
+    }
+
+    function updateStatsUI(profile){
+      const stats = profile.stats || { quizScore:0, monumentsLearned:0, badges:0, quizPercent:'0%', monumentsExplored:0, factsDiscovered:0 };
+      document.getElementById('quizScore').textContent = stats.quizScore || '0';
+      document.getElementById('monumentsLearned').textContent = stats.monumentsLearned || '0';
+      document.getElementById('badges').textContent = stats.badges || '0';
+    }
+
+    function updateScoringDisplay(){
+      const total = scoringData.totalScore || 0;
+      document.getElementById('totalScoreDisplay').textContent = Math.round(total);
+      document.getElementById('quizPoints').textContent = Math.round(scoringData.quizPoints || 0);
+      document.getElementById('monumentBonus').textContent = Math.round(scoringData.monumentBonus || 0);
+      document.getElementById('achievementBonus').textContent = Math.round(scoringData.achievementBonus || 0);
+      document.getElementById('streakBonus').textContent = Math.round(scoringData.streakBonus || 0);
+
+      const currentLevelObj = LEVELS.slice().reverse().find(l => total >= l.minScore) || LEVELS[0];
+      scoringData.currentLevel = currentLevelObj.level;
+      document.getElementById('currentLevel').textContent = `${currentLevelObj.title} (Level ${currentLevelObj.level})`;
+
+      const nextLevel = LEVELS.find(l => l.level === currentLevelObj.level + 1) || LEVELS[LEVELS.length - 1];
+      const denom = Math.max(1, (nextLevel.minScore - currentLevelObj.minScore));
+      const progress = ((total - currentLevelObj.minScore) / denom) * 100;
+      document.getElementById('progressFill').style.width = Math.min(Math.max(progress,0),100) + '%';
+      document.getElementById('pointsToNext').textContent = Math.max(0, (nextLevel.minScore || 0) - total);
+
+      updateScoreHistory();
+    }
+
+    function updateScoreHistory(){
+      const history = (scoringData.scoreHistory || []).slice(-10).reverse();
+      const el = document.getElementById('scoreHistory');
+      if(!history.length) el.textContent = 'No scores recorded yet. Start playing games to earn points!';
+      else el.textContent = history.map((h,i)=>`${i+1}. ${h.activity}: +${h.points} (${h.date})`).join('\n');
+    }
+
+    // --- Tab switching (delegated) ---
+    document.querySelectorAll('.tab-button').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        document.querySelectorAll('.tab-button').forEach(b=>b.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        const tab = e.currentTarget.dataset.tab;
+        document.querySelectorAll('.tab-content').forEach(tc=>tc.classList.remove('active'));
+        document.getElementById(tab).classList.add('active');
+      });
+    });
+
+    // --- Avatar & goal toggles exposed globally so onclick in markup works ---
+    window.selectAvatar = function(emoji){
+      selectedAvatar = emoji;
+      document.getElementById('profileAvatar').textContent = emoji;
+      renderAvatars();
+    };
+
+    window.toggleGoal = function(goalId){
+      if(selectedGoals.includes(goalId)) selectedGoals = selectedGoals.filter(g=>g!==goalId);
+      else selectedGoals.push(goalId);
+      renderGoals();
+    };
+
+    // Achievement clicking: toggles badge earned, updates scoring and badges count
+    window.toggleAchievement = function(achId){
+      if(!currentUser) return;
+      const profile = loadProfileFromStorage(currentUser.uid) || {};
+      profile.earnedBadges = profile.earnedBadges || [];
+      const earned = profile.earnedBadges;
+      if(earned.includes(achId)){
+        // unclaim (demo)
+        profile.earnedBadges = earned.filter(id=>id!==achId);
+        profile.stats = profile.stats || {};
+        profile.stats.badges = Math.max(0,(profile.stats.badges||0)-1);
+        scoringData.achievementBonus = Math.max(0, (scoringData.achievementBonus||0) - 50);
+        scoringData.totalScore = Math.max(0, (scoringData.totalScore||0) - 50);
+        showMessage('Removed achievement (demo undo).','success');
+      } else {
+        profile.earnedBadges.push(achId);
+        profile.stats = profile.stats || {};
+        profile.stats.badges = (profile.stats.badges||0) + 1;
+        // grant points on claim
+        scoringData.achievementBonus = (scoringData.achievementBonus||0) + 50;
+        scoringData.totalScore = (scoringData.totalScore||0) + 50;
+        scoringData.scoreHistory = scoringData.scoreHistory || [];
+        scoringData.scoreHistory.push({ activity:`Badge unlocked (${achId})`, points:50, date:new Date().toLocaleDateString() });
+        showMessage('Achievement claimed! +50 points','success');
+      }
+      // persist
+      profile.scoringData = scoringData;
+      saveProfileToStorage(currentUser.uid, profile);
+      renderAchievements(profile);
+      updateStatsUI(profile);
+      updateScoringDisplay();
+    };
+
+    // --- Scoring demo functions ---
+    document.getElementById('demoAddScore').addEventListener('click', ()=> {
+      if(!currentUser){ showAuthError('authError','Please sign in to add score.'); return;}
+      const activities = [
+        { activity:'Quiz - Maths', points:10 },
+        { activity:'Math Exploration', points:5 },
+        { activity:'Badge Unlocked', points:25 },
+        { activity:'Daily Streak', points:5 }
+      ];
+      const random = activities[Math.floor(Math.random()*activities.length)];
+      scoringData.scoreHistory = scoringData.scoreHistory || [];
+      scoringData.scoreHistory.push({ ...random, date:new Date().toLocaleDateString() });
+      scoringData.totalScore += random.points;
+      // split points - demo logic
+      scoringData.quizPoints += random.points * 0.6;
+      if(random.activity.includes('Badge')) { scoringData.achievementBonus += random.points; }
+      updateScoringDisplay();
+      // persist to user profile
+      const profile = loadProfileFromStorage(currentUser.uid) || {};
+      profile.scoringData = scoringData;
+      profile.stats = profile.stats || {};
+      profile.stats.quizScore = (profile.stats.quizScore||0) + (random.activity.includes('Quiz')?1:0);
+      saveProfileToStorage(currentUser.uid, profile);
+      showMessage(`✅ Added ${random.points} points for ${random.activity}!`, 'success');
+    });
+
+    document.getElementById('demoResetScores').addEventListener('click', ()=> {
+      if(!currentUser) { showAuthError('authError','Please sign in to reset.'); return; }
+      if(!confirm('⚠️ Reset all scores?')) return;
+      scoringData = JSON.parse(JSON.stringify(scoringDataDefault));
+      const profile = loadProfileFromStorage(currentUser.uid) || {};
+      profile.scoringData = scoringData;
+      saveProfileToStorage(currentUser.uid, profile);
+      updateScoringDisplay();
+      updateStatsUI(profile);
+      showMessage('✅ Scores reset successfully!', 'success');
+    });
+
+    // --- Save / Reset Profile form ---
+    document.getElementById('saveProfileBtn').addEventListener('click', ()=> {
+      if(!currentUser) { showAuthError('authError','Please sign in to save profile.'); return; }
+      const profile = loadProfileFromStorage(currentUser.uid) || {};
+      profile.firstName = document.getElementById('firstName').value;
+      profile.lastName = document.getElementById('lastName').value;
+      profile.bio = document.getElementById('bio').value;
+      profile.age = document.getElementById('age').value;
+      profile.favoriteRegion = document.getElementById('favoriteRegion').value;
+      profile.heritageInterest = document.getElementById('heritageInterest').value;
+      profile.avatar = selectedAvatar;
+      profile.goals = selectedGoals;
+      profile.scoringData = scoringData;
+      profile.lastUpdated = new Date().toISOString();
+      saveProfileToStorage(currentUser.uid, profile);
+      showMessage('✅ Profile saved successfully!', 'success');
+      loadProfileUI(currentUser);
+    });
+
+    document.getElementById('resetFormBtn').addEventListener('click', ()=> {
+      if(!currentUser) { showAuthError('authError','Please sign in.'); return; }
+      loadProfileUI(currentUser);
+      showMessage('↻ Form reset to saved data', 'success');
+    });
+
+    document.getElementById('saveGoalsBtn').addEventListener('click', ()=> {
+      if(!currentUser) { showAuthError('authError','Please sign in to save.'); return; }
+      const profile = loadProfileFromStorage(currentUser.uid) || {};
+      profile.goals = selectedGoals;
+      saveProfileToStorage(currentUser.uid, profile);
+      showMessage('✅ Learning goals saved successfully!', 'success');
+    });
+
+    document.getElementById('saveAvatarBtn').addEventListener('click', ()=> {
+      if(!currentUser) { showAuthError('authError','Please sign in to save avatar.'); return; }
+      const profile = loadProfileFromStorage(currentUser.uid) || {};
+      profile.avatar = selectedAvatar;
+      saveProfileToStorage(currentUser.uid, profile);
+      showMessage('✅ Avatar updated successfully!', 'success');
+    });
+
+    // --- Auth: show/hide screens ---
+    document.getElementById('showRegister').addEventListener('click', ()=>{
+      loginScreen.classList.remove('active');
+      registerScreen.classList.add('active');
+    });
+    document.getElementById('showLogin').addEventListener('click', ()=>{
+      registerScreen.classList.remove('active');
+      loginScreen.classList.add('active');
+    });
+
+    // --- Firebase Authentication actions ---
+    document.getElementById('registerBtn').addEventListener('click', async ()=>{
+      const name = document.getElementById('registerName').value.trim();
+      const email = document.getElementById('registerEmail').value.trim();
+      const pwd = document.getElementById('registerPassword').value;
+      if(!email || !pwd || pwd.length < 6) { showAuthError('registerError','Please provide a valid email and password (min 6 chars).'); return; }
+      try {
+        const userCred = await createUserWithEmailAndPassword(auth, email, pwd);
+        // update displayName
+        await updateProfile(userCred.user, { displayName: name || userCred.user.email.split('@')[0] });
+        // create initial profile in localStorage
+        const profile = {
+          firstName: name ? name.split(' ')[0] : '',
+          lastName: name ? name.split(' ').slice(1).join(' ') : '',
+          avatar: selectedAvatar,
+          goals: [],
+          stats: { quizScore:0, monumentsLearned:0, badges:0 },
+          earnedBadges: [],
+          scoringData: scoringDataDefault,
+          createdAt: new Date().toISOString()
+        };
+        saveProfileToStorage(userCred.user.uid, profile);
+        // onAuthStateChanged handler will pick up sign-in and show profile automatically
+      } catch(err){
+        showAuthError('registerError', err.message || 'Registration failed');
+      }
+    });
+
+    document.getElementById('loginBtn').addEventListener('click', async ()=>{
+      const email = document.getElementById('loginEmail').value.trim();
+      const pwd = document.getElementById('loginPassword').value;
+      if(!email || !pwd) { showAuthError('authError','Please enter email & password'); return; }
+      try {
+        await signInWithEmailAndPassword(auth, email, pwd);
+        // onAuthStateChanged will handle UI changes
+      } catch(err){
+        showAuthError('authError', err.message || 'Sign in failed');
+      }
+    });
+
+    document.getElementById('navLogoutBtn').addEventListener('click', async ()=>{
+      try {
+        await signOut(auth);
+        // UI updated by onAuthStateChanged
+      } catch(err){
+        showMessage('Sign out failed', 'error');
+      }
+    });
+
+    // nav login button opens login screen
+    document.getElementById('navLoginBtn').addEventListener('click', ()=>{
+      authScreens.style.display = 'block';
+      loginScreen.classList.add('active');
+      registerScreen.classList.remove('active');
+      profileApp.style.display = 'none';
+    });
+
+    // --- when auth state changes show/hide profile or auth screens ---
+    onAuthStateChanged(auth, (user)=>{
+      currentUser = user;
+      if(user){
+        // show profile UI
+        authScreens.style.display = 'none';
+        profileApp.style.display = 'block';
+        navLoginBtn.style.display = 'none';
+        navLogoutBtn.style.display = 'inline-block';
+        navProfile.style.display = 'inline-block';
+        // load profile data (localStorage based)
+        loadProfileUI(user);
+      } else {
+        // show login screen
+        authScreens.style.display = 'block';
+        loginScreen.classList.add('active');
+        registerScreen.classList.remove('active');
+        profileApp.style.display = 'none';
+        navLoginBtn.style.display = 'inline-block';
+        navLogoutBtn.style.display = 'none';
+        navProfile.style.display = 'none';
+      }
+    });
+
+    // --- Profile loader: fills UI from storage + merges defaults ---
+    function loadProfileUI(user){
+      const profile = loadProfileFromStorage(user.uid) || {};
+      const displayName = user.displayName || (profile.firstName? `${profile.firstName} ${profile.lastName}` : user.email.split('@')[0]);
+      document.getElementById('profileName').textContent = displayName;
+      document.getElementById('profileEmail').textContent = user.email;
+      // avatar
+      selectedAvatar = profile.avatar || selectedAvatar;
+      document.getElementById('profileAvatar').textContent = selectedAvatar;
+      // form fields
+      document.getElementById('firstName').value = profile.firstName || '';
+      document.getElementById('lastName').value = profile.lastName || '';
+      document.getElementById('bio').value = profile.bio || '';
+      document.getElementById('age').value = profile.age || '';
+      document.getElementById('favoriteRegion').value = profile.favoriteRegion || '';
+      document.getElementById('heritageInterest').value = profile.heritageInterest || '';
+      selectedGoals = profile.goals || [];
+      scoringData = profile.scoringData && Object.keys(profile.scoringData).length ? profile.scoringData : JSON.parse(JSON.stringify(scoringDataDefault));
+      renderAvatars(); renderGoals(); renderAchievements(profile); updateStatsUI(profile); updateScoringDisplay();
+    }
+
+    // --- theme toggle & persist ---
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', ()=>{
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('math_theme', isDark ? 'dark' : 'light');
+    });
+    // load theme
+    const savedTheme = localStorage.getItem('math_theme');
+    if(savedTheme === 'dark'){ document.body.classList.add('dark-mode'); themeToggle.textContent = '☀️'; }
+
+    // scrollToAvatarSection helper
+    window.scrollToAvatarSection = function(){
+      document.querySelector('[data-tab="avatar"]').click();
+      document.getElementById('avatar').scrollIntoView({ behavior:'smooth' });
+    };
+
+    // expose small functions globally that are used inline
+    window.selectAvatar = window.selectAvatar;
+    window.toggleGoal = window.toggleGoal;
+    window.toggleAchievement = window.toggleAchievement;
+
+    // --- small extras: allow clicking profile nav to show profile UI ---
+    document.getElementById('navProfile').addEventListener('click', (e)=>{
+      e.preventDefault();
+      authScreens.style.display = 'none';
+      profileApp.style.display = 'block';
+      document.querySelectorAll('.tab-button').forEach(b=>b.classList.remove('active'));
+      document.querySelector('[data-tab="scoring"]').classList.add('active');
+      document.querySelectorAll('.tab-content').forEach(tc=>tc.classList.remove('active'));
+      document.getElementById('scoring').classList.add('active');
+    });
+
+    // --- initial render for avatar / goals for auth-less state (optional) ---
+    renderAvatars(); renderGoals();
+
+    // --- defensive: if user reloads and we have a saved "math-masteryuser" fallback use it (old local approach) ---
+    // NOTE: modern approach uses Firebase auth; this is just a safe fallback if older local storage style used.
+    window.addEventListener('DOMContentLoaded', ()=>{
+      // nothing else needed; onAuthStateChanged will fire appropriately
+    });
+
+    // Expose a simple function to remove account data (demo)
+    window.deleteLocalAccountData = function(){
+      if(!currentUser) return alert('Sign in first');
+      if(confirm('Delete local profile data (keeps Firebase account)?')){
+        localStorage.removeItem(profileKey(currentUser.uid));
+        loadProfileUI(currentUser);
+        showMessage('Local profile cleared (Firebase account kept).','success');
+      }
+    };
+
+  </script>
+
+<script>
+(function(){
+  const DEFAULT_PASS = 'mehul215524';
+  const PASS_KEY = 'math_parent_settings_pass_v1';
+
+  const openBtn = document.getElementById('openParentSettingsBtn');
+  const modal = document.getElementById('parentSettingsModal');
+  const verifyBtn = document.getElementById('parentVerifyBtn');
+  const cancelBtn = document.getElementById('parentCancelBtn');
+  const changeBtn = document.getElementById('parentChangeBtn');
+  const changeArea = document.getElementById('parentChangeArea');
+  const saveNewBtn = document.getElementById('parentSaveNewBtn');
+  const parentOldInput = document.getElementById('parentOldInput');
+  const parentNewInput = document.getElementById('parentNewInput');
+
+  const editPanel = document.getElementById('parentEditPanel');
+  const editQuiz = document.getElementById('parentEditQuiz');
+  const editProblems = document.getElementById('parentEditProblems');
+  const completeBtn = document.getElementById('parentCompleteBtn');
+  const lockBtn = document.getElementById('parentLockBtn');
+
+  function getStoredPass(){
+    return localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
+  }
+  function setStoredPass(p){ localStorage.setItem(PASS_KEY, p); }
+
+  // open modal
+  if(openBtn) openBtn.addEventListener('click', ()=> {
+    modal.style.display = 'flex';
+    changeArea.style.display = 'none';
+    document.getElementById('parentPassInput').value = '';
+  });
+
+  // cancel
+  if(cancelBtn) cancelBtn.addEventListener('click', ()=> modal.style.display = 'none');
+
+  // verify
+  if(verifyBtn) verifyBtn.addEventListener('click', ()=> {
+    const entered = document.getElementById('parentPassInput').value || '';
+    const stored = getStoredPass();
+    if(entered === stored){
+      // unlocked
+      modal.style.display = 'none';
+      openEditPanel();
+    } else {
+      alert('Incorrect password');
+    }
+  });
+
+  // change password toggle
+  if(changeBtn) changeBtn.addEventListener('click', ()=> {
+    changeArea.style.display = changeArea.style.display === 'none' ? 'block' : 'none';
+  });
+
+  // save new password (requires old)
+  if(saveNewBtn) saveNewBtn.addEventListener('click', ()=> {
+    const oldv = parentOldInput.value || '';
+    const newv = parentNewInput.value || '';
+    const stored = getStoredPass();
+    if(!oldv || !newv){ alert('Please enter both old and new passwords'); return; }
+    if(oldv !== stored){ alert('Old password incorrect — permission denied'); return; }
+    if(newv.length < 3){ alert('New password too short'); return; }
+    setStoredPass(newv);
+    alert('Parent password updated');
+    changeArea.style.display = 'none';
+    modal.style.display = 'none';
+  });
+
+  function openEditPanel(){
+    // populate with current UI values
+    const qs = Number(document.getElementById('quizScore')?.textContent) || 0;
+    const ps = Number(document.getElementById('monumentsLearned')?.textContent) || 0;
+    editQuiz.value = qs;
+    editProblems.value = ps;
+    editPanel.style.display = 'block';
+    // focus first input
+    editQuiz.focus();
+  }
+
+  // complete: apply values, animate hide
+  if(completeBtn) completeBtn.addEventListener('click', ()=> {
+    const nq = Number(editQuiz.value) || 0;
+    const np = Number(editProblems.value) || 0;
+    // update UI
+    const quizEl = document.getElementById('quizScore');
+    const problemsEl = document.getElementById('monumentsLearned');
+    if(quizEl) quizEl.textContent = nq;
+    if(problemsEl) problemsEl.textContent = np;
+    // if logged in persist to profile storage
+    try {
+      if(window.currentUser && window.currentUser.uid){
+        const profile = loadProfileFromStorage(window.currentUser.uid) || {};
+        profile.stats = profile.stats || {};
+        profile.stats.quizScore = nq;
+        profile.stats.monumentsLearned = np;
+        // adjust scoringData totals modestly (demo)
+        profile.scoringData = profile.scoringData || {};
+        profile.scoringData.totalScore = (Number(profile.scoringData.totalScore) || 0);
+        saveProfileToStorage(window.currentUser.uid, profile);
+        if(typeof updateStatsUI === 'function') updateStatsUI(profile);
+        if(typeof updateScoringDisplay === 'function') updateScoringDisplay();
+      }
+    } catch(e){ console.error('persist err', e); }
+
+    // animate hide: slide out and fade
+    const card = document.getElementById('parentEditCard');
+    if(card){
+      card.style.transform = 'translateY(20px)';
+      card.style.opacity = '0';
+      setTimeout(()=> {
+        editPanel.style.display = 'none';
+        // reset style
+        card.style.transform = '';
+        card.style.opacity = '';
+      }, 350);
+    } else {
+      editPanel.style.display = 'none';
+    }
+  });
+
+  if(lockBtn) lockBtn.addEventListener('click', ()=> {
+    editPanel.style.display = 'none';
+  });
+
+  // click outside modal to close
+  modal.addEventListener('click', (e)=> { if(e.target === modal) modal.style.display = 'none'; });
+
+})();
+</script>
+
+
+
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+</body>
+</html>

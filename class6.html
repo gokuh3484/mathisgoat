@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 6 - Math Games</title>
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #e5f0ff;
+            font-family: "Poppins", sans-serif;
+        }
+
+        header {
+            background: #4b6cb7;
+            color: white;
+            padding: 20px;
+            font-size: 1.8rem;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 15px;
+        }
+
+        .topic-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .topic-card:hover {
+            transform: scale(1.03);
+            background: #dfe8ff;
+        }
+
+        #game-screen {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #aaa;
+            font-size: 1rem;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 18px;
+            background: #4b6cb7;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #3955a3;
+        }
+        footer {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    font-weight: 600;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+}
+    </style>
+</head>
+
+<body>
+
+<header>Class 6 – Math Learning Games</header>
+
+<div class="container">
+
+    <!-- HOME SCREEN -->
+    <div id="home-screen">
+        <div class="topic-card" onclick="startTopic('whole')">
+            <h2>🔢 Whole Numbers</h2>
+            <p>Test your basics of addition, subtraction & multiplication.</p>
+        </div>
+
+        <div class="topic-card" onclick="startTopic('fractions')">
+            <h2>➗ Fractions</h2>
+            <p>Learn addition, subtraction and comparison of fractions.</p>
+        </div>
+
+        <div class="topic-card" onclick="startTopic('decimals')">
+            <h2>💯 Decimals</h2>
+            <p>Practice decimal operations with 10 easy questions.</p>
+        </div>
+
+        <div class="topic-card" onclick="startTopic('geometry')">
+            <h2>📐 Geometry Basics</h2>
+            <p>Identify shapes, angles and simple geometry concepts.</p>
+        </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen">
+        <div id="question-box"></div>
+    </div>
+
+</div>
+
+<script src="class6.js"></script>
+<footer>🚀 © 2025 Made By - Mehul Kumar Ansh</footer>
+</body>
+</html>

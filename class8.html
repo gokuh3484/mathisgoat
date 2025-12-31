@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Class 8 Math Games</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #eef1f5;
+    }
+
+    header {
+        background: #6A11CB;
+        background: linear-gradient(90deg, #6A11CB 0%, #2575FC 100%);
+        padding: 22px;
+        text-align: center;
+        color: white;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    #xpBox {
+        background: white;
+        padding: 15px;
+        margin: 15px;
+        border-radius: 10px;
+        font-size: 20px;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        padding: 15px;
+    }
+
+    .card {
+        background: white;
+        padding: 28px;
+        text-align: center;
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 19px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        transition: .25s;
+        font-weight: bold;
+    }
+
+    .card:hover {
+        transform: scale(1.08);
+        background: #f0e9ff;
+    }
+
+    #gameArea {
+        display: none;
+        background: white;
+        margin: 15px;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    #question {
+        font-size: 23px;
+        margin-bottom: 15px;
+        font-weight: bold;
+    }
+
+    #options button {
+        width: 100%;
+        padding: 14px;
+        margin: 8px 0;
+        background: #6A11CB;
+        border: none;
+        color: white;
+        border-radius: 10px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    #options button:hover {
+        background: #530fa7;
+    }
+
+    #finishBtn {
+        display: none;
+        background: green;
+        color: white;
+        padding: 14px 20px;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        margin-top: 20px;
+        cursor: pointer;
+    }
+    footer {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    font-weight: 600;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+}
+
+</style>
+</head>
+
+<body>
+
+<header>Class 8 Math Advanced Games</header>
+
+<div id="xpBox">
+    XP: <span id="xp">0</span>
+</div>
+
+<section class="grid">
+    <div class="card" onclick="startGame('linear')">Linear Equations</div>
+    <div class="card" onclick="startGame('exponents')">Exponents & Powers</div>
+    <div class="card" onclick="startGame('mensuration')">Mensuration</div>
+    <div class="card" onclick="startGame('quadrilaterals')">Quadrilaterals</div>
+    <div class="card" onclick="startGame('data')">Data Handling</div>
+</section>
+
+<section id="gameArea">
+    <div id="question"></div>
+    <div id="options"></div>
+    <button id="finishBtn" onclick="finishGame()">Finish Game</button>
+</section>
+
+<script src="class8.js"></script>
+<footer>🚀 © 2025 Made By - Mehul Kumar Ansh</footer>
+</body>
+</html>

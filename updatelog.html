@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Log - Math Mastery</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6a5cff;
+      --primary-dark: #5568d3;
+      --secondary: #ff4f9bef;
+      --bg: #e9eaff;
+      --bg-secondary: #df73f0d7;
+      --text: #1a202c;
+      --text-secondary: #4a5568;
+      --border: #2d2e2f;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, #cce2e1 0%, #fed6e3 100%);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: static;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      padding: 1rem 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 120px 2rem 60px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .header h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+    }
+
+    /* Timeline Section */
+    .timeline-section {
+      background: linear-gradient(135deg, rgba(127, 207, 195, 0.05), rgba(254, 214, 227, 0.05));
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 4rem;
+      border: 1px solid var(--border);
+    }
+
+    .timeline-section h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .timeline {
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary), var(--secondary));
+    }
+
+    .timeline-item {
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content {
+      margin-left: 0;
+      margin-right: auto;
+      width: 48%;
+      text-align: right;
+    }
+
+    .timeline-item:nth-child(even) .timeline-content {
+      margin-left: auto;
+      margin-right: 0;
+      width: 48%;
+      text-align: left;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 15px;
+      height: 15px;
+      background: var(--primary);
+      border: 3px solid white;
+      border-radius: 50%;
+      top: 25px;
+      z-index: 10;
+      box-shadow: 0 0 0 3px var(--border);
+    }
+
+    .timeline-content {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      border-left: 3px solid var(--primary);
+    }
+
+    .timeline-content h3 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-content p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    /* Update Section */
+    .update-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--primary);
+      transition: all 0.3s ease;
+    }
+
+    .update-section:hover {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .update-section.release {
+      border-left-color: var(--success);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(16, 185, 129, 0.02));
+    }
+
+    .update-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .version {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .update-section.release .version {
+      color: var(--success);
+    }
+
+    .date {
+      background: var(--bg-secondary);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .badge.release {
+      background: linear-gradient(135deg, var(--success), #059669);
+      color: white;
+    }
+
+    .badge.update {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+    }
+
+    .badge.feature {
+      background: linear-gradient(135deg, var(--secondary), #f594b7);
+      color: white;
+    }
+
+    .badge.patch {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: white;
+    }
+
+    .badge.bugfix {
+      background: linear-gradient(135deg, var(--warning), #d97706);
+      color: white;
+    }
+
+    .badge.wip {
+      background: linear-gradient(135deg, #ec4899, #f43f5e);
+      color: white;
+    }
+
+    .badge.minor {
+      background: linear-gradient(135deg, #06b6d4, #2186e3);
+      color: white;
+    }
+
+    /* Changes List */
+    .changes {
+      margin-top: 1.5rem;
+    }
+
+    .changes h3 {
+      font-size: 1.2rem;
+      color: var(--text);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .changes-list {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .changes-list li {
+      padding: 0.75rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .changes-list li:last-child {
+      border-bottom: none;
+    }
+
+    .changes-list li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .feature-item {
+      background: rgba(127, 207, 195, 0.05);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border-left: 3px solid var(--primary);
+    }
+
+    .feature-item h4 {
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .feature-item p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .feature-item.wip {
+      background: rgba(236, 72, 153, 0.05);
+      border-left-color: #ec4899;
+    }
+
+    .feature-item.wip h4 {
+      color: #ec4899;
+    }
+
+    .wip-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: rgba(236, 72, 153, 0.1);
+      color: #ec4899;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+
+    /* Sub-version styling */
+    .sub-version {
+      margin-left: 2rem;
+      margin-top: 1.5rem;
+      padding-left: 1.5rem;
+      border-left: 2px dashed var(--primary);
+    }
+
+    .sub-version .update-header {
+      margin-bottom: 1rem;
+    }
+
+    .sub-version .version {
+      font-size: 1.3rem;
+    }
+
+    /* Sub-section styling */
+    .sub-section {
+      margin-left: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .sub-section h3 {
+      font-size: 1rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .sub-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-secondary);
+      margin-top: 4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer p {
+      margin: 0.5rem 0;
+    }
+
+    /* Dark Mode */
+    body.dark-mode {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      --bg: #0f172a;
+      --bg-secondary: #1e293b;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --border: #334155;
+    }
+
+    body.dark-mode .navbar {
+      background: rgba(30, 41, 59, 0.95);
+      border-bottom-color: var(--border);
+    }
+
+    body.dark-mode .update-section {
+      background: var(--bg-secondary);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    body.dark-mode .feature-item {
+      background: rgba(127, 207, 195, 0.15);
+    }
+
+    body.dark-mode .timeline-content {
+      background: var(--bg-secondary);
+    }
+
+    body.dark-mode .timeline-section {
+      background: rgba(127, 207, 195, 0.1);
+    }
+
+    /* Dark Mode Toggle */
+    .dark-mode-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border: none;
+      cursor: pointer;
+      font-size: 24px;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .dark-mode-toggle:hover {
+      transform: scale(1.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 2rem;
+      }
+
+      .container {
+        padding: 100px 1rem 40px;
+      }
+
+      .update-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .sub-section {
+        margin-left: 1rem;
+      }
+
+      .sub-version {
+        margin-left: 1rem;
+      }
+
+      .timeline::before {
+        left: 8px;
+      }
+
+      .timeline-dot {
+        left: 8px;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content,
+      .timeline-item:nth-child(even) .timeline-content {
+        width: 100%;
+        margin-left: 30px;
+        margin-right: 0;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        🧮 Math Mastery
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="profile.html">Profile</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="header">
+      <h1>Update Log</h1>
+      <p>Track all changes, improvements, and releases of Math Mastery - Gamified Math Learning Platform</p>
+    </div>
+
+    <!-- Timeline Section -->
+    <div class="timeline-section">
+      <h2>📈 Version History Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>v0.0.0 - Initial Release</h3>
+            <p>3rd November 2025• Foundation Launch</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>v1.0.0 - Core Platform</h3>
+            <p>November 2025• Game & Quiz System</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>v1.1.0 - XP System</h3>
+            <p>Late November 2025 • Gamification</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>v1.2.0 - Study Plans</h3>
+            <p>December 2025• Personalization</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>v1.3.0 - Playground</h3>
+            <p>December 2025• Extra Games</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>v1.4.0 - AI Tutor</h3>
+            <p>December 2025 • Smart Assistance</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>v1.5.0 - Analytics</h3>
+            <p>December 2025 • Progress Tracking</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h3>v2.0.0 - Future Plans</h3>
+            <p>2025 & Beyond • Mobile & Advanced Features</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Version 0.0.0 - Release -->
+    <div class="update-section release">
+      <div class="update-header">
+        <span class="version">0.0.0</span>
+        <span class="date">📅 3rd November 2025</span>
+        <span class="badge release">RELEASE</span>
+      </div>
+      <div class="changes">
+        <h3>🎉 Initial Release - Math Mastery Launches</h3>
+        <ul class="changes-list">
+          <li>Project initialization and core foundation setup</li>
+          <li>Landing page with navigation framework</li>
+          <li>Basic HTML/CSS/JavaScript architecture</li>
+          <li>Responsive design implementation</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Version 1.0.0 - Core Platform -->
+    <div class="update-section">
+      <div class="update-header">
+        <span class="version">1.0.0</span>
+        <span class="date">📅 November 2025</span>
+        <span class="badge update">MAJOR UPDATE</span>
+      </div>
+
+      <div class="changes">
+        <h3>✨ Core Platform & Game System Launch</h3>
+        <div class="feature-item">
+          <h4>🎮 Interactive Games Module</h4>
+          <p>NCERT-aligned games for Classes 6-10:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>5+ games per class covering all topics</li>
+            <li>Puzzle games, simulations, and challenges</li>
+            <li>Difficulty levels (Easy, Medium, Hard)</li>
+            <li>Timer-based gameplay (2-5 minutes)</li>
+            <li>Real-time score calculation</li>
+          </ul>
+        </div>
+
+        <div class="feature-item">
+          <h4>📚 NCERT Content Integration</h4>
+          <p>Curriculum-based learning:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>Classes 6, 7, 8, 9, 10 coverage</li>
+            <li>Topic-wise game organization</li>
+            <li>Concept reinforcement through gameplay</li>
+            <li>Assessment-style questions</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sub-version 1.0.1 -->
+      <div class="sub-version">
+        <div class="update-header">
+          <span class="version">1.0.1</span>
+          <span class="date">📅 Mid November 2025</span>
+          <span class="badge patch">PATCH UPDATE</span>
+        </div>
+        <div class="changes">
+          <h3>🐛 Bug Fixes & Game Refinement</h3>
+          <ul class="changes-list">
+            <li>Fixed timer synchronization issues</li>
+            <li>Improved game restart functionality</li>
+            <li>Corrected score calculation logic</li>
+            <li>Enhanced mobile game responsiveness</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sub-version 1.0.2 -->
+      <div class="sub-version">
+        <div class="update-header">
+          <span class="version">1.0.2</span>
+          <span class="date">📅 Late November 2025</span>
+          <span class="badge bugfix">BUG FIX</span>
+        </div>
+        <div class="changes">
+          <h3>⚡ Performance Optimization</h3>
+          <ul class="changes-list">
+            <li>Reduced game loading time by 30%</li>
+            <li>Optimized animation performance</li>
+            <li>Fixed memory leaks in long gameplay sessions</li>
+            <li>Improved browser compatibility</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Version 1.1.0 - XP System -->
+    <div class="update-section">
+      <div class="update-header">
+        <span class="version">1.1.0</span>
+        <span class="date">📅 Late November 2025</span>
+        <span class="badge feature">FEATURE UPDATE</span>
+      </div>
+
+      <div class="changes">
+        <h3>✨ Gamification & XP System Launch</h3>
+        <div class="feature-item">
+          <h4>🏆 XP & Leveling System</h4>
+          <p>Reward-based progress tracking:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>Earn XP for completing games</li>
+            <li>Level-up progression (100 XP = 1 Level)</li>
+            <li>Dynamic difficulty gives more XP</li>
+            <li>Level display in user dashboard</li>
+            <li>Persistent progress with localStorage</li>
+          </ul>
+        </div>
+
+        <div class="feature-item">
+          <h4>🎖️ Badges & Achievements</h4>
+          <p>Motivational reward system:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>Badges for completing game sets</li>
+            <li>Class completion milestones</li>
+            <li>Speed challenges and streak bonuses</li>
+            <li>Visible achievement display</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sub-version 1.1.1 -->
+      <div class="sub-version">
+        <div class="update-header">
+          <span class="version">1.1.1</span>
+          <span class="date">📅 Early December 2025</span>
+          <span class="badge patch">PATCH UPDATE</span>
+        </div>
+        <div class="changes">
+          <h3>🎨 UI Improvements & Polish</h3>
+          <ul class="changes-list">
+            <li>Enhanced dashboard styling</li>
+            <li>Better badge visual design</li>
+            <li>Improved level-up animations</li>
+            <li>Fixed XP counter display bugs</li>
+            <li>Added visual feedback for XP gains</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Version 1.2.0 - Study Plans -->
+    <div class="update-section">
+      <div class="update-header">
+        <span class="version">1.2.0</span>
+        <span class="date">📅 December 2025</span>
+        <span class="badge update">MAJOR UPDATE</span>
+      </div>
+
+      <div class="changes">
+        <h3>✨ Personalized Study Plan Generator</h3>
+        <div class="feature-item">
+          <h4>📋 Smart Study Planning</h4>
+          <p>AI-powered personalized schedules:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>Input hours/day and days/week</li>
+            <li>Analyze game performance scores</li>
+            <li>Generate weekly study plans</li>
+            <li>Identify weak topics for focus</li>
+            <li>Recommend specific games to play</li>
+          </ul>
+        </div>
+
+        <div class="feature-item">
+          <h4>📊 Progress Analytics</h4>
+          <p>Detailed performance tracking:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>Score history by game</li>
+            <li>Topic-wise performance analysis</li>
+            <li>Completion tracking</li>
+            <li>Average time per game</li>
+            <li>Difficulty progression insights</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sub-version 1.2.1 -->
+      <div class="sub-version">
+        <div class="update-header">
+          <span class="version">1.2.1</span>
+          <span class="date">📅 Mid December 2025</span>
+          <span class="badge patch">PATCH UPDATE</span>
+        </div>
+        <div class="changes">
+          <h3>⚙️ Plan Generation Refinement</h3>
+          <ul class="changes-list">
+            <li>Improved algorithm accuracy</li>
+            <li>Better weak area detection</li>
+            <li>More balanced game recommendations</li>
+            <li>Fixed plan calculation edge cases</li>
+            <li>Enhanced UI for study plans page</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Version 1.3.0 - Playground -->
+    <div class="update-section">
+      <div class="update-header">
+        <span class="version">1.3.0</span>
+        <span class="date">📅 December 2025</span>
+        <span class="badge feature">FEATURE UPDATE</span>
+      </div>
+
+      <div class="changes">
+        <h3>✨ Playground - Free Practice Games</h3>
+        <div class="feature-item">
+          <h4>🎲 General Math Games</h4>
+          <p>Class-independent games for practice:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>Number puzzles and challenges</li>
+            <li>Mental math games</li>
+            <li>Quick calculation drills</li>
+            <li>Pattern recognition games</li>
+            <li>No strict level requirements</li>
+          </ul>
+        </div>
+
+        <div class="feature-item">
+          <h4>🎯 Flexible Gameplay</h4>
+          <p>Play at your own pace:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>Optional timers and hints</li>
+            <li>Multiple difficulty levels</li>
+            <li>Anytime accessibility</li>
+            <li>XP rewards included</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sub-version 1.3.1 -->
+      <div class="sub-version">
+        <div class="update-header">
+          <span class="version">1.3.1</span>
+          <span class="date">📅 Late December 2025</span>
+          <span class="badge patch">PATCH UPDATE</span>
+        </div>
+        <div class="changes">
+          <h3>🎮 Game Library Expansion</h3>
+          <ul class="changes-list">
+            <li>Added 5 new playground games</li>
+            <li>Enhanced game variety</li>
+            <li>Improved difficulty scaling</li>
+            <li>Better hint system</li>
+            <li>Corrected leaderboard calculations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Version 1.4.0 - AI Tutor -->
+    <div class="update-section">
+      <div class="update-header">
+        <span class="version">1.4.0</span>
+        <span class="date">📅 December 2025</span>
+        <span class="badge feature">FEATURE UPDATE</span>
+      </div>
+
+      <div class="changes">
+        <h3>✨ AI Math Tutor Assistant</h3>
+        <div class="feature-item">
+          <h4>🤖 Intelligent Help System</h4>
+          <p>Smart assistance during games:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>Hint generation for stuck players</li>
+            <li>Concept explanation on demand</li>
+            <li>Step-by-step problem solving</li>
+            <li>Multiple solution approaches</li>
+            <li>Learning suggestions based on mistakes</li>
+          </ul>
+        </div>
+
+        <div class="feature-item">
+          <h4>💡 Smart Hints</h4>
+          <p>Context-aware guidance:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>Progressive hint levels</li>
+            <li>Hint limits with recharge</li>
+            <li>XP cost for premium hints</li>
+            <li>Relevant to current game type</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sub-version 1.4.1 -->
+      <div class="sub-version">
+        <div class="update-header">
+          <span class="version">1.4.1</span>
+          <span class="date">📅 Late December 2025</span>
+          <span class="badge patch">PATCH UPDATE</span>
+        </div>
+        <div class="changes">
+          <h3>🧠 AI Logic & Accuracy</h3>
+          <ul class="changes-list">
+            <li>Improved hint relevance</li>
+            <li>Better concept explanations</li>
+            <li>Fixed hint generation bugs</li>
+            <li>Enhanced problem analysis</li>
+            <li>More natural responses</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Version 1.5.0 - Analytics -->
+    <div class="update-section">
+      <div class="update-header">
+        <span class="version">1.5.0</span>
+        <span class="date">📅 December 2025</span>
+        <span class="badge update">MAJOR UPDATE</span>
+      </div>
+
+      <div class="changes">
+        <h3>✨ Advanced Analytics & Progress Dashboard</h3>
+        <div class="feature-item">
+          <h4>📊 Comprehensive Analytics</h4>
+          <p>Detailed performance insights:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>Game performance graphs</li>
+            <li>Time spent per topic analysis</li>
+            <li>Accuracy trends over time</li>
+            <li>Difficulty progression charts</li>
+            <li>XP growth visualization</li>
+          </ul>
+        </div>
+
+        <div class="feature-item">
+          <h4>📈 Progress Dashboard</h4>
+          <p>Complete learning overview:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>Class completion percentages</li>
+            <li>Topic mastery levels</li>
+            <li>Study streak tracking</li>
+            <li>Weekly activity summaries</li>
+            <li>Personalized recommendations</li>
+          </ul>
+        </div>
+
+        <div class="sub-section">
+          <h3>🎯 Data Insights</h3>
+          <ul class="changes-list">
+            <li>Identify strongest & weakest topics</li>
+            <li>Track improvement over time</li>
+            <li>Time management insights</li>
+            <li>Performance predictions</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sub-version 1.5.1 -->
+      <div class="sub-version">
+        <div class="update-header">
+          <span class="version">1.5.1</span>
+          <span class="date">📅 December 2025</span>
+          <span class="badge patch">PATCH UPDATE</span>
+        </div>
+        <div class="changes">
+          <h3>📊 Analytics Optimization</h3>
+          <ul class="changes-list">
+            <li>Improved chart rendering performance</li>
+            <li>Fixed data aggregation errors</li>
+            <li>Better mobile analytics view</li>
+            <li>More accurate trend calculations</li>
+            <li>Enhanced data visualization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Version 2.0.0 - Future Roadmap -->
+    <div class="update-section">
+      <div class="update-header">
+        <span class="version">2.0.0</span>
+        <span class="date">📅 2025 & Beyond</span>
+        <span class="badge wip">IN DEVELOPMENT</span>
+      </div>
+
+      <div class="changes">
+        <h3>🚀 Upcoming Major Features</h3>
+        
+        <div class="feature-item wip">
+          <h4>📱 Mobile App</h4>
+          <p>Native mobile applications:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>iOS app on App Store</li>
+            <li>Android app on Google Play</li>
+            <li>Windows App on Microsoft Store</li>
+            <li>Offline gameplay capability</li>
+            <li>Push notifications for reminders</li>
+          </ul>
+        </div>
+
+        <div class="feature-item wip">
+          <h4>👥 Multiplayer Features</h4>
+          <p>Social learning engagement:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>Competitive leaderboards</li>
+            <li>Multiplayer challenges</li>
+            <li>Friend comparison features</li>
+            <li>Team competitions</li>
+          </ul>
+        </div>
+
+        <div class="feature-item wip">
+          <h4>🎓 Teacher Dashboard</h4>
+          <p>Educational institution support:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>Class management interface</li>
+            <li>Student progress monitoring</li>
+            <li>Custom assignment creation</li>
+            <li>Performance reports & analytics</li>
+          </ul>
+        </div>
+
+        
+        <div class="feature-item wip">
+          <h4>✨Upcoming class</h4>
+          <p>Educational institution support:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>Topics for all Classes from 3 to 12</li>
+            <li>More and Refined Topics for each Class</li>
+            <li>Containing University topics</li>
+            <li>More Refined Questions for each Topic</li>
+          </ul>
+        </div>
+
+        <div class="feature-item wip">
+          <h4>🌐 Advanced AI Integration</h4>
+          <p>Next-generation intelligent features:</p>
+          <ul class="changes-list" style="margin-top: 0.5rem;">
+            <li>Personalized learning paths</li>
+            <li>Adaptive difficulty adjustment</li>
+            <li>Voice-based interactions</li>
+            <li>Advanced problem solver</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Math Mastery - Gamified NCERT Math Learning Platform</p>
+    <p style="font-size: 0.9rem; margin-top: 1rem;">Last updated:  December 2025 | Made by Mehul Kumar Ansh 🚀 | Credits to Tanish</p>
+  </div>
+
+  <!-- Dark Mode Toggle -->
+  <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+      updateToggleIcon();
+    }
+
+    function updateToggleIcon() {
+      const toggle = document.querySelector('.dark-mode-toggle');
+      if (document.body.classList.contains('dark-mode')) {
+        toggle.textContent = '☀️';
+      } else {
+        toggle.textContent = '🌙';
+      }
+    }
+
+    // Check for saved dark mode preference on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('darkMode') === 'true') {
+        document.body.classList.add('dark-mode');
+      }
+      updateToggleIcon();
+    });
+  </script>
+</body>
+</html>

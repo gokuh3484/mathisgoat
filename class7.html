@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 7 - Math Games</title>
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f3f4f6;
+            font-family: "Poppins", sans-serif;
+        }
+
+        header {
+            background: #2ab0f4;
+            color: black;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 15px;
+        }
+
+        .topic-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .topic-card:hover {
+            transform: scale(1.03);
+            background: #eef2ff;
+        }
+
+        .topic-card h2 {
+            margin: 0;
+            color: #4c51bf;
+        }
+
+        #game-screen {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        #question-box input {
+            width: 90%;
+            padding: 10px;
+            font-size: 1rem;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 20px;
+            background: #667eea;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+      footer {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    font-weight: 600;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+}
+    </style>
+</head>
+
+<body>
+
+<header>Class 7 – Math Learning Games</header>
+
+<div class="container">
+
+    <!-- HOME SCREEN -->
+    <div id="home-screen">
+        <div class="topic-card" onclick="startTopic('integers')">
+            <h2>➕ Integers Mastery</h2>
+            <p>Test your integer skills with 10 tricky questions.</p>
+        </div>
+
+        <div class="topic-card" onclick="startTopic('algebra')">
+            <h2>🔢 Algebraic Expressions</h2>
+            <p>Learn simplification & evaluation of expressions.</p>
+        </div>
+
+        <div class="topic-card" onclick="startTopic('rational')">
+            <h2>➗ Rational Numbers</h2>
+            <p>Practice calculations with fractions!</p>
+        </div>
+    </div>
+
+    <!-- GAME SCREEN -->
+    <div id="game-screen">
+        <div id="question-box"></div>
+    </div>
+
+</div>
+
+<script src="class7.js"></script>
+<footer>🚀 © 2025 Made By - Mehul Kumar Ansh </footer>
+</body>
+</html>

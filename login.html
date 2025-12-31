@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Login - NexusGPT</title>
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <img src="./logo.jpg" alt="Nexus Logo" class="auth-logo" onerror="this.style.display='none'" />
+        <h1>Welcome Back</h1>
+        <p>Log in to continue your mental wellness journey</p>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input 
+            type="email" 
+            id="email" 
+            placeholder="your.email@example.com" 
+            required 
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input 
+            type="password" 
+            id="password" 
+            placeholder="Enter your password" 
+            required 
+          />
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="remember" />
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-link" onclick="forgotPassword()">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="auth-btn">Log In</button>
+
+        <div id="errorMessage" class="error-message"></div>
+        <div id="successMessage" class="success-message"></div>
+      </form>
+
+      <div class="auth-footer">
+        <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+        <p><a href="index.html">← Back to home</a></p>
+      </div>
+    </div>
+  </div>
+
+<script type="module">
+  import { auth } from './firebase-config.js';
+  import { 
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail,
+    setPersistence,
+    browserLocalPersistence,
+    browserSessionPersistence,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+  const loginForm = document.getElementById('loginForm');
+  const errorMessage = document.getElementById('errorMessage');
+  const successMessage = document.getElementById('successMessage');
+
+  // Check if already logged in - THIS RUNS INSTANTLY
+  onAuthStateChanged(auth, (user) => {
+    if (user && user.emailVerified) {
+      console.log('✅ Already logged in, redirecting...');
+      localStorage.setItem('nexus_user', JSON.stringify({
+        uid: user.uid,
+        email: user.email,
+        displayName: user.displayName
+      }));
+      window.location.href = 'index.html';
+    }
+  });
+
+  loginForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const remember = document.getElementById('remember').checked;
+
+    errorMessage.textContent = '';
+    successMessage.textContent = '';
+
+    try {
+      // Set persistence based on remember me
+      if (remember) {
+        await setPersistence(auth, browserLocalPersistence);
+        console.log('✅ Using Local Persistence (stays logged in)');
+      } else {
+        await setPersistence(auth, browserSessionPersistence);
+        console.log('✅ Using Session Persistence (current session only)');
+      }
+
+      // Sign in
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+
+      // Check if email is verified
+      if (!user.emailVerified) {
+        errorMessage.textContent = '⚠️ Please verify your email before logging in. Check your inbox.';
+        await auth.signOut();
+        return;
+      }
+
+      // Store user session in localStorage
+      localStorage.setItem('nexus_user', JSON.stringify({
+        uid: user.uid,
+        email: user.email,
+        displayName: user.displayName,
+        loginTime: new Date().toISOString(),
+        rememberMe: remember
+      }));
+
+      // Success - redirect
+      successMessage.textContent = '✅ Login successful! Redirecting...';
+      const params = new URLSearchParams(window.location.search);
+      const nextPage = params.get('next') || 'index.html';
+      setTimeout(() => {
+        window.location.href = nextPage;
+      }, 1500);
+
+    } catch (error) {
+      console.error('Login error:', error);
+      
+      switch (error.code) {
+        case 'auth/invalid-email':
+          errorMessage.textContent = '❌ Invalid email address';
+          break;
+        case 'auth/user-not-found':
+          errorMessage.textContent = '❌ No account found with this email';
+          break;
+        case 'auth/wrong-password':
+          errorMessage.textContent = '❌ Incorrect password';
+          break;
+        case 'auth/too-many-requests':
+          errorMessage.textContent = '❌ Too many failed attempts. Try again later';
+          break;
+        default:
+          errorMessage.textContent = `❌ ${error.message}`;
+      }
+    }
+  });
+
+  // Forgot Password
+  window.forgotPassword = async () => {
+    const email = document.getElementById('email').value;
+    
+    if (!email) {
+      errorMessage.textContent = '❌ Please enter your email first';
+      return;
+    }
+
+    try {
+      await sendPasswordResetEmail(auth, email);
+      successMessage.textContent = '✅ Password reset email sent! Check your inbox.';
+      errorMessage.textContent = '';
+    } catch (error) {
+      console.error('Password reset error:', error);
+      errorMessage.textContent = `❌ ${error.message}`;
+    }
+  };
+</script>
+</body>
+</html>

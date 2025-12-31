@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Math AI Tutor</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <!-- Styles (luxury, vibrant theme; dark-mode toggle preserved) -->
+  <style>
+    :root{
+      /* luxury vibrant palette */
+      --bg: radial-gradient(1200px 600px at 10% 10%, rgba(122,155,255,0.10), transparent),
+            linear-gradient(180deg,#f7f8ff 0%, #eef2ff 100%);
+      --text: #061224;           /* deep navy text */
+      --card: rgba(255,255,255,0.95);
+      --muted: #6b7280;
+      --shadow: rgba(2,6,23,0.08);
+      --accent1: #6a5cff;       /* royal purple */
+      --accent2: #00b894;       /* emerald */
+      --accent3: #ffd166;       /* gold */
+      --glass: rgba(255,255,255,0.65);
+      --glass-strong: rgba(255,255,255,0.9);
+      --glow: 0 12px 36px rgba(106,92,255,0.12);
+    }
+
+    .dark{
+      --bg: radial-gradient(900px 400px at 85% 10%, rgba(124,58,237,0.10), transparent),
+            linear-gradient(180deg,#060814 0%, #071028 100%);
+      --text: #e9f0ff;
+      --card: rgba(8,12,24,0.66);
+      --muted: #9aa7c7;
+      --shadow: rgba(0,0,0,0.65);
+      --accent1: linear-gradient(90deg,#6a5cff,#8f7bff);
+      --accent2: #10b981;
+      --accent3: #ffd166;
+      --glass: rgba(255,255,255,0.02);
+      --glass-strong: rgba(255,255,255,0.03);
+      --glow: 0 18px 48px rgba(106,92,255,0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html,body{ height:100%; margin:0; background:var(--bg); color:var(--text);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      transition:background .25s ease,color .25s ease; }
+
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:18px 28px; position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(8px) saturate(1.08);
+      background: linear-gradient(0deg, rgba(255,255,255,0.5), rgba(255,255,255,0.25));
+      border-bottom: 1px solid rgba(15,23,36,0.04);
+      box-shadow: 0 6px 18px rgba(2,6,23,0.03);
+    }
+    .dark header{
+      background: linear-gradient(0deg, rgba(8,12,24,0.6), rgba(6,8,16,0.35));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    header h1{ margin:0; font-size:1.05rem; display:flex; gap:12px; align-items:center; font-weight:800; letter-spacing:0.2px; }
+    header h1 i{ font-size:1.15rem; color:transparent; background:linear-gradient(90deg,#ffd166,#ff8a65); -webkit-background-clip:text; background-clip:text; filter:drop-shadow(0 6px 20px rgba(255,209,102,0.12)); }
+    header h1 span.title { display:flex; align-items:center; gap:8px; font-weight:800; color:var(--text); }
+
+    nav ul{ display:flex; gap:14px; list-style:none; padding:0; margin:0; align-items:center; }
+    nav a{
+      color:var(--muted); text-decoration:none; font-weight:700; padding:8px 12px; border-radius:10px;
+      transition:all .16s; font-size:0.92rem; background:transparent;
+    }
+    nav a:hover{
+      color:var(--text); transform:translateY(-3px);
+      background: linear-gradient(90deg, rgba(106,92,255,0.06), rgba(0,184,148,0.04));
+      box-shadow: var(--glow);
+    }
+
+    #toggle-mode{
+      background: linear-gradient(90deg,#fff 0%, #f7f7ff 100%);
+      border:1px solid rgba(15,23,36,0.06);
+      color:var(--text); padding:8px 14px; border-radius:14px; cursor:pointer;
+      display:flex; gap:10px; align-items:center; transition:transform .12s, box-shadow .14s;
+      font-weight:700;
+    }
+    .dark #toggle-mode{
+      background: linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    #toggle-mode:hover{ transform:translateY(-3px); box-shadow:var(--glow); }
+    #toggle-mode i{ font-size:0.95rem; color:var(--muted); }
+
+    .page{ max-width:1200px; margin:34px auto; padding:18px 22px; display:flex; gap:24px; min-height:calc(100vh - 260px); }
+    .left-col{ width:300px; flex-shrink:0; display:flex; flex-direction:column; gap:20px; align-items:stretch; }
+
+   /* Difficulty box: glass card with vibrant left accent */
+#difficulty-box{
+  background: linear-gradient(180deg, var(--glass-strong), var(--glass));
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 14px 40px var(--shadow);
+  
+  /* FIXED GRADIENT BORDER */
+  border-left:10px solid transparent;
+  border-image: linear-gradient(180deg, #ffd166 0%, #6a5cff 100%);
+  border-image-slice: 1;
+
+  min-height:140px;
+  display:none;
+  backdrop-filter: blur(6px);
+}
+
+.dark #difficulty-box{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+
+#difficulty-box.show{
+  display:block;
+  animation:slideIn .32s cubic-bezier(.16,.9,.34,1);
+}
+
+@keyframes slideIn{
+  from{ opacity:0; transform:translateX(-10px); }
+  to{ opacity:1; transform:translateX(0); }
+}
+
+#difficulty-box h3{
+  margin:0 0 8px 0;
+  font-size:0.98rem;
+  color:var(--muted);
+}
+
+#difficulty-level{
+  font-weight:900;
+  font-size:1.28rem;
+  margin:6px 0;
+  letter-spacing:0.4px;
+}
+
+    /* Main column */
+    .main-col{
+      flex:1; background:var(--card); border-radius:18px; padding:26px;
+      box-shadow:0 20px 60px var(--shadow); transition:transform .18s; display:flex; flex-direction:column; gap:16px;
+      border:1px solid rgba(15,23,36,0.03);
+    }
+    .dark .main-col{ border:1px solid rgba(255,255,255,0.03); }
+
+    .main-col h2{
+      margin:0; color:transparent; background:linear-gradient(90deg,#ffd166,#6a5cff,#00b894);
+      -webkit-background-clip:text; background-clip:text; font-size:1.22rem; display:flex; gap:10px; align-items:center; font-weight:900;
+    }
+
+    /* textarea: glassy with strong accent outline */
+    textarea#ai-input{
+      width:100%; min-height:140px; padding:16px; border-radius:14px; border:1px solid rgba(15,23,36,0.06);
+      resize:vertical; font-size:1.02rem; background:transparent; color:var(--text); font-family:Inter,Roboto,monospace;
+      transition:border-color .14s, box-shadow .14s; box-shadow: inset 0 2px 0 rgba(255,255,255,0.03);
+      line-height:1.6;
+    }
+    textarea#ai-input::placeholder{ color:var(--muted); font-weight:600; opacity:0.9; }
+    textarea#ai-input:focus{
+      outline:none; border-image: linear-gradient(90deg,#ffd166,#6a5cff) 1; box-shadow:0 18px 50px rgba(106,92,255,0.12);
+    }
+
+    .controls{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:space-between; }
+    .controls .left { display:flex; gap:12px; align-items:center; }
+    .controls label{ display:flex; gap:8px; align-items:center; font-size:0.95rem; cursor:pointer; color:var(--muted); }
+
+    /* primary call-to-action: rich gradient + gold rim */
+    button#ai-send{
+      background: linear-gradient(90deg,#6a5cff,#00b894 60%); color:#061224; border:0; padding:12px 18px; border-radius:14px;
+      cursor:pointer; font-weight:900; letter-spacing:0.6px; box-shadow: 0 18px 50px rgba(0,184,148,0.14), 0 8px 30px rgba(106,92,255,0.10);
+      transition: transform .12s, box-shadow .14s, filter .12s;
+      display:flex; gap:10px; align-items:center;
+    }
+    button#ai-send i{ color:#fff; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.12)); }
+    button#ai-send:hover{ transform:translateY(-4px) scale(1.01); box-shadow: 0 28px 70px rgba(0,184,148,0.16); filter:brightness(1.02); }
+    button#ai-send:active{ transform:translateY(-2px) scale(.998); }
+    button#ai-send:disabled{ opacity:0.6; cursor:not-allowed; box-shadow:none; transform:none; filter:grayscale(.05); }
+
+    .note{ font-size:0.94rem; color:var(--muted); display:inline-block; }
+
+    #ai-output{ margin-top:12px; display:none; flex-direction:column; gap:12px; }
+    .bubble{
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.92));
+      padding:16px; border-radius:12px; box-shadow:0 18px 48px rgba(2,6,23,0.06); white-space:pre-wrap; color:var(--text);
+      word-wrap:break-word; overflow-wrap:break-word; line-height:1.66; border:1px solid rgba(15,23,36,0.04);
+      font-size:1rem;
+    }
+    .dark .bubble{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03);
+    }
+    .bubble.system{ font-style:italic; color:var(--muted); background:transparent; border-style:dashed; border-width:1px; }
+    .bubble.loading{ animation:pulse 1.5s infinite; }
+    @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.7;} }
+
+    .badge{ display:inline-block; padding:8px 14px; border-radius:999px; font-weight:900; color:#061224; font-size:0.95rem; }
+    .easy{ background: linear-gradient(90deg,#a7f3d0,#34d399); color:#052017; }
+    .medium{ background: linear-gradient(90deg,#fef08a,#fb923c); color:#331f00; }
+    .hard{ background: linear-gradient(90deg,#ff9a9e,#ef4444); color:#2b0000; }
+
+    footer{
+      position:static; left:20px; right:20px; bottom:20px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.96), rgba(255,255,255,0.92));
+      color:#061224; padding:12px 18px; text-align:center; font-size:0.88rem; z-index:30; border-radius:12px;
+      box-shadow: 0 18px 46px rgba(2,6,23,0.06);
+    }
+    .dark footer{
+      position: static;
+      background: linear-gradient(90deg, rgba(8,12,24,0.7), rgba(6,8,16,0.65)); color:var(--muted);
+    }
+
+    #ai-rendered{ margin-top:8px; padding:12px; border-radius:12px; background:linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01)); color:var(--muted); font-family:serif; min-height:44px;
+     }
+
+    /* responsive */
+    @media (max-width:980px){
+      .page{ flex-direction:column; padding:16px; min-height:auto; }
+      .left-col{ width:100%; order:2; }
+      #difficulty-box{ order:2; }
+    }
+    @media (max-width:600px){
+      header{ flex-direction:column; gap:12px; padding:12px; }
+      nav ul{ flex-direction:row; gap:8px; font-size:0.9rem; }
+      .controls{ flex-direction:column; align-items:stretch; gap:12px; }
+      button#ai-send{ width:100%; justify-content:center; }
+   footer {
+    text-align: center;
+    padding: 20px;
+    color: white;
+    font-weight: 600;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+}
+    }
+
+    /* tiny utility */
+    .muted { color:var(--muted); font-weight:600; font-size:0.92rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1><i class="fas fa-robot"></i><span class="title">Math AI Tutor</span></h1>
+
+    <div style="display:flex;gap:12px;align-items:center">
+      <nav>
+        <ul>
+          <li><a href="index.html">🏠 Home</a></li>
+          <li><a href="creator.html">📊 Creator</a></li>
+          <li><a href="about.html">ℹ️ Know More About Us</a></li>
+          <li><a href="Terms And Policy.html">ℹ️ Terms And Policy</a></li>
+        </ul>
+      </nav>
+
+      <button id="toggle-mode" title="Toggle dark / light mode"><i class="fas fa-moon"></i><span>Mode</span></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <aside class="left-col">
+      <div id="difficulty-box" aria-live="polite">
+        <h3>📊 Question Difficulty</h3>
+        <div id="difficulty-level">—</div>
+        <div id="difficulty-reason" class="note">No question analyzed yet.</div>
+      </div>
+    </aside>
+
+    <section class="main-col" aria-live="polite">
+      <h2><i class="fas fa-lightbulb"></i> Ask Math AI Anything</h2>
+
+      <textarea id="ai-input" placeholder="Type your math question... e.g., Solve 2x+5=17 or integrate x^2 dx or find derivative of sin(x)"></textarea>
+
+      <div class="controls">
+        <div class="left">
+          <span class="note">💡 Tip: Write clearly for best results! (Ctrl/Cmd + Enter to submit)</span>
+        </div>
+        <button id="ai-send" type="button"><i class="fas fa-paper-plane"></i> Ask AI Tutor</button>
+      </div>
+
+      <div id="ai-output" role="status" aria-live="polite" aria-atomic="true">
+        <div class="bubble system" id="ai-status">⏳ Awaiting your question...</div>
+        <div class="bubble" id="ai-answer" style="display:none"></div>
+        <div id="ai-rendered" style="margin-top:6px;padding:12px;border-radius:8px;background:rgba(0,0,0,0.02)"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>⚠️ This AI Tutor helps you learn mathematics step-by-step. Always verify solutions!</p>
+    <p>© 2025 Math AI Tutor | Made by <b>Mehul Kumar Ansh</b> | credits to Tanish</p>
+  </footer>
+
+  <!-- MathJax for rendering LaTeX (kept same) -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- MAIN SCRIPT (same API & src preserved; enhanced normalization + kept dark toggle) -->
+  <script>
+    // --- preserved API key & URL (do not expose in public deployments) ---
+    const API_KEY = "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";
+    const API_URL = "https://openrouter.ai/api/v1/chat/completions";
+
+    const body = document.body;
+    const toggle = document.getElementById('toggle-mode');
+    const icon = toggle.querySelector('i');
+
+    // restore saved theme
+    if(localStorage.getItem('theme') === 'dark') {
+      body.classList.add('dark');
+      icon.className = 'fas fa-sun';
+    }
+
+    toggle.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      const isDark = body.classList.contains('dark');
+      icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    /* Difficulty estimation (unchanged logic but slightly tuned) */
+    function estimateDifficulty(text) {
+      if(!text || !text.trim()) return {level:'—', cls:'', reason:'No question provided.'};
+      const s = text.toLowerCase();
+
+      const hard = ['integrate','differentiate','derivative','integral','limit','series','fourier','laplace','matrix','eigen','trigonometry','complex','polynomial','logarithm','calculus','proof','inequality','partial','taylor','multivariable','partial','gradient','divergence'];
+      const medium = ['equation','quadratic','linear','fraction','percentage','ratio','proportion','algebra','geometry','triangle','area','volume','mensuration','exponential','binomial','vector'];
+      const easy = ['add','subtract','multiply','divide','sum','difference','convert','simplify','simplification','calculate','times','plus','minus','evaluate'];
+
+      let score=0;
+      for(const k of hard) if(s.includes(k)) score+=3;
+      for(const k of medium) if(s.includes(k)) score+=2;
+      for(const k of easy) if(s.includes(k)) score+=1;
+
+      const words = s.split(/\s+/).length;
+      if(words>15) score += 1;
+      if(words>30) score += 1;
+
+      if(score >= 6) return {level:'🔴 Hard', cls:'hard', reason:'Advanced math concepts detected.'};
+      if(score >= 3) return {level:'🟡 Medium', cls:'medium', reason:'Intermediate algebra/geometry.'};
+      return {level:'🟢 Easy', cls:'easy', reason:'Basic arithmetic or simple problem.'};
+    }
+
+    const aiSend = document.getElementById('ai-send');
+    const aiInput = document.getElementById('ai-input');
+    const aiOutput = document.getElementById('ai-output');
+    const aiAnswer = document.getElementById('ai-answer');
+    const aiStatus = document.getElementById('ai-status');
+    const rendered = document.getElementById('ai-rendered');
+    const diffBox = document.getElementById('difficulty-box');
+    const diffLevel = document.getElementById('difficulty-level');
+    const diffReason = document.getElementById('difficulty-reason');
+
+    function showDifficulty(text) {
+      const d = estimateDifficulty(text);
+      diffBox.classList.add('show');
+      diffLevel.textContent = d.level;
+      diffReason.textContent = d.reason;
+
+      diffLevel.className = '';
+      if(d.cls) diffLevel.classList.add('badge', d.cls);
+
+      if(d.cls === 'hard') diffBox.style.borderLeftColor = 'var(--accent3)';
+      else if(d.cls === 'medium') diffBox.style.borderLeftColor = '#fb923c';
+      else if(d.cls === 'easy') diffBox.style.borderLeftColor = 'var(--accent2)';
+      else diffBox.style.borderLeftColor = '';
+    }
+
+    function renderLatexFromText(txt) {
+      rendered.textContent = '';
+      const matches = txt.match(/\$\$([\s\S]*?)\$\$/g);
+      if(!matches) return;
+      const cleaned = matches.map(m => m.replace(/\$\$/g,'')).join('\n\n');
+      rendered.textContent = cleaned;
+
+      if(window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([rendered]).catch(e=>console.warn('MathJax error:', e));
+      }
+    }
+
+    function typeMessage(element, text, speed = 10) {
+      element.textContent = "";
+      let i = 0;
+      function type() {
+        if (i < text.length) {
+          element.textContent += text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        } else {
+          renderLatexFromText(text);
+        }
+      }
+      type();
+    }
+
+    /**
+     * Normalize common math notations so the model sees a predictable expression:
+     * - replace × with *
+     * - replace ÷ with /
+     * - convert implicit multiplication like "2x" or "2(x+1)" -> "2*x" (simple heuristic)
+     * - convert caret ^ to ** (models understand both; this helps readability)
+     * - normalize √ to sqrt
+     */
+    function normalizeOperators(input) {
+      if(!input) return input;
+      let s = input.replace(/\u2212/g, '-')            // minus sign variants -> -
+                   .replace(/×/g, '*')                // × -> *
+                   .replace(/÷/g, '/')                // ÷ -> /
+                   .replace(/\u221A/g, 'sqrt')       // √ -> sqrt
+                   .replace(/•/g, '*');              // dot product bullet -> *
+
+      // convert caret to ** for explicit exponent semantics (safe to show)
+      s = s.replace(/\^/g, '**');
+
+      // Insert * for implicit multiplication: digit followed by letter or '(' => 2x -> 2*x ; 3(x+1) -> 3*(x+1)
+      s = s.replace(/([0-9])\s*([a-zA-Z\(])/g, '$1*$2');
+      // Also letter followed by '(' => x(x+1) -> x*(x+1)
+      s = s.replace(/([a-zA-Z0-9\)])\s*([a-zA-Z\(])/g, '$1*$2');
+
+      // tidy up multiple spaces
+      s = s.replace(/\s+/g, ' ').trim();
+      return s;
+    }
+
+    aiSend.addEventListener('click', async () => {
+      const q = aiInput.value.trim();
+
+      if(!q) {
+        alert('❌ Please type a math question first!');
+        return;
+      }
+
+      showDifficulty(q);
+
+      aiOutput.style.display = 'flex';
+      aiStatus.style.display = 'block';
+      aiStatus.textContent = '⏳ Solving problem...';
+      aiStatus.classList.add('loading');
+      aiAnswer.style.display = 'none';
+      rendered.textContent = '';
+      aiSend.disabled = true;
+
+      // prepare normalized expression but also send original
+      const normalized = normalizeOperators(q);
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: {
+            "Authorization": `Bearer ${API_KEY}`,
+            "Content-Type": "application/json",
+            "HTTP-Referer": window.location.href,
+            "X-Title": "Math AI Tutor"
+          },
+          body: JSON.stringify({
+            model: "openai/gpt-3.5-turbo",
+            messages: [
+              {
+                role: "system",
+                content:
+`You are an expert Math Tutor AI. ONLY answer math questions. Provide step-by-step explanations and show final answer. When users write expressions, they may use:
+- ^ for exponent (also accept **),
+- × or * for multiplication,
+- ÷ or / for division,
+- implicit multiplication like 2x or 3(x+1).
+
+When you show math, format important equations with $$...$$ (LaTeX). If you need to evaluate, you may treat '**' or '^' as exponent. If the user input contained implicit multiplication, assume it is multiplication (e.g., "2x" -> "2*x"). If asked non-math questions, reply: "I only solve math problems".`
+              },
+              {
+                role: "user",
+                content: `Original question:\n${q}\n\nNormalized expression (for clarity):\n${normalized}\n\nPlease solve and provide step-by-step explanation, using $$...$$ for formulas.`
+              }
+            ],
+            temperature: 0.2,
+            max_tokens: 1100
+          })
+        });
+
+        const data = await response.json();
+
+        if(!response.ok || data.error) {
+          throw new Error(data.error?.message || 'API Error');
+        }
+
+        const explanation = data.choices?.[0]?.message?.content || 'No response from model.';
+
+        aiStatus.classList.remove('loading');
+        aiStatus.style.display = 'none';
+        aiAnswer.style.display = 'block';
+
+        typeMessage(aiAnswer, explanation);
+
+        aiSend.disabled = false;
+
+      } catch(err) {
+        aiStatus.classList.remove('loading');
+        aiStatus.textContent = '❌ Error: ' + (err.message || 'Network error');
+        console.error('Fetch error:', err);
+        aiSend.disabled = false;
+      }
+    });
+
+    // keyboard shortcut: ctrl/cmd + enter to send
+    aiInput.addEventListener('keydown', (e)=>{
+      if((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        aiSend.click();
+      }
+    });
+
+    window.addEventListener('load', ()=>{
+      aiStatus.textContent = '⏳ Awaiting your question...';
+    });
+
+  </script>
+</body>
+</html>
